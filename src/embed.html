@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" class="no-js" data-own data-seconds="{{loop.seconds}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dubai coast, {{coast.first_year}} to {{coast.last_year}} | Taza</title>
+<meta name="description" content="A {{loop.seconds}}-second film of Dubai's coast from {{coast.first_year}} to {{coast.last_year}}, made from Landsat and Sentinel-2 pictures. Source: Taza (https://taza.ae).">
+<link rel="canonical" href="{{site.canonical}}">
+<link rel="stylesheet" href="../film.css">
+</head>
+<body class="film embed">
+<canvas id="film" role="img" aria-label="The Dubai coast from {{coast.first_year}} to {{coast.last_year}}. Between {{coast.added_s2}} and {{coast.added_landsat}} km² of land was added, most of it between 2002 and 2010."></canvas>
+<div class="f-head"><b id="f-year">{{coast.last_year}}</b><p><span id="f-km">+{{coast.added_landsat}} km²</span><small id="f-note">of new land since {{coast.first_year}}</small></p></div>
+<button type="button" id="f-play" class="f-play" aria-pressed="false">Pause</button>
+<p class="f-credit"><a href="{{site.canonical}}" target="_blank" rel="noopener">The coast Dubai built</a> · Source: <a href="https://taza.ae/" target="_blank" rel="noopener">Taza (taza.ae)</a></p>
+<noscript><img src="../img/steps/rings.webp" alt="Map of the Dubai coast in {{coast.last_year}} with the land added since {{coast.first_year}} coloured by year."></noscript>
+<script src="../story.js" data-base="../"></script>
+<script src="../film.js"></script>
+</body>
+</html>
