@@ -1,0 +1,112 @@
+{
+ "dubai-coastline/coastline/1984.geojson": {
+  "bytes": 51824,
+  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "sha256": "bdf5296d11cbc0b4d7108043219ffbfcc5c154f2b76c0a30aa1e1ede7549eb43"
+ },
+ "dubai-coastline/coastline/2026.geojson": {
+  "bytes": 898949,
+  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "sha256": "a9e93a1259989c01e10c0ca7959b7f84c04f2f365fa973d56f56ffa3246b8427"
+ },
+ "dubai-coastline/land_added.csv": {
+  "bytes": 24180,
+  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "sha256": "f34af48167b74d7f96e00e3443c1cec5cd8aa84c6d56960e972df2f532cf0d77"
+ },
+ "dubai-coastline/scenes.csv": {
+  "bytes": 95548,
+  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "sha256": "ce88c917e63b26a1ab28aa2590d7fd6bf1f2b6e9399a3c72c254ba107cd41093"
+ },
+ "dubai-coastline/zones.geojson": {
+  "bytes": 6176,
+  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "sha256": "442ea9adc017948c1d837858b01a9119bf22883f0360c79f27f3ddbc03e64ed3"
+ },
+ "dubai-from-space/data/built_by_epoch.csv": {
+  "bytes": 699,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "86b56e347094214c97d9a27f1b20b2bcc9982056520d21c157f7eec0e8b3320b"
+ },
+ "dubai-from-space/data/green_by_year.csv": {
+  "bytes": 3538,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "a7694d354e7b738ce5c9a102ebf8886d1aa31aae687a91340acf256c97e3597e"
+ },
+ "dubai-from-space/data/threshold_sensitivity.csv": {
+  "bytes": 1884,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "d2227713ce4b1252af865223238aa01be2ed28c940a663eb2b39b70894cc15d6"
+ },
+ "dubai-from-space/docs/green/1984.png": {
+  "bytes": 5785,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "b7cc9a3ffa531d55c8af010132c94ba673eb0c8dbb559c59d733f50d7856bf3b"
+ },
+ "dubai-from-space/docs/green/2026.png": {
+  "bytes": 60675,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "e14518bf2692220bc09c3fb288d283f1b5ecc1064d2bea7c0c0e959c67313e78"
+ },
+ "dubai-from-space/docs/years/1984.webp": {
+  "bytes": 41066,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "3f521a4732a0202547baadbcbbfcef416768a587e58225252289635f6043ceda"
+ },
+ "dubai-from-space/docs/years/1990.webp": {
+  "bytes": 53924,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "7805cdb6e5b1667cd0114973fcf78e8501f1dd7ff625e8a63c4e1b46d82a2679"
+ },
+ "dubai-from-space/docs/years/2000.webp": {
+  "bytes": 62390,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "da3418b3743860ba7ca4d05cf633c07dc663eb04d3ed7f03e9c05e821f95d5b4"
+ },
+ "dubai-from-space/docs/years/2010.webp": {
+  "bytes": 106236,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "8ecf2940ff3202d9e0647841e5fe613d6dc024d6f472c332f7ed2ee80bf3dd6d"
+ },
+ "dubai-from-space/docs/years/2020.webp": {
+  "bytes": 159642,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "55d1408d35e0ac8e7739b113b219fbd8b05b2dbf2b59c1e7f58f3678982e636d"
+ },
+ "dubai-from-space/docs/years/2026.webp": {
+  "bytes": 170046,
+  "commit": "b7e9a53c0264ebe08dd89fc8ee081ac3f9865988",
+  "sha256": "9a9f71ab9461048a104c8ee66033f3bf2fdb88e4077aa282d1aa7087f4d2cd67"
+ },
+ "dubai-islands/data/counts.csv": {
+  "bytes": 2096,
+  "commit": "81e9e6ef8bcbec55ce2fe32bcc83866008e3dad5",
+  "sha256": "355131f0880662794d184882e360d0b40bbcd48a48a7afa385d3095bc890656e"
+ },
+ "dubai-islands/data/islands.csv": {
+  "bytes": 11276,
+  "commit": "81e9e6ef8bcbec55ce2fe32bcc83866008e3dad5",
+  "sha256": "9b2ecfe4147d361a7ee5b2763efacef6d3f5ce167f33fab7fa3f774a6a5cc41c"
+ },
+ "dubai-islands/data/not_measured.csv": {
+  "bytes": 760,
+  "commit": "81e9e6ef8bcbec55ce2fe32bcc83866008e3dad5",
+  "sha256": "93883565b908720d893e7a9425ef00b5c7363e76aa72dc3b59b9abf459925ae2"
+ },
+ "dubai-islands/data/rise.csv": {
+  "bytes": 32921,
+  "commit": "81e9e6ef8bcbec55ce2fe32bcc83866008e3dad5",
+  "sha256": "ef4755408eec05b5e6e3d622d819344f09a5c525ae192bc226f4f51fc4d57658"
+ },
+ "taza-demos/demos/coastline/data/coast.bin": {
+  "bytes": 196708,
+  "commit": "7317677fffaa54362a2e278e24a1cc1ec024e40c",
+  "sha256": "b2839e12842636236a93776994f1f86179601c4cdaca2f9bdb00240666b6eb25"
+ },
+ "taza-demos/demos/coastline/data/coast.json": {
+  "bytes": 7366,
+  "commit": "7317677fffaa54362a2e278e24a1cc1ec024e40c",
+  "sha256": "2a4f1438d49e49d5fc7fc99746d97ff60218b9c55a5341d4f900b24d77769209"
+ }
+}
