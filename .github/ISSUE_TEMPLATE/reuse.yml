@@ -1,0 +1,14 @@
+name: I used it
+description: Tell us where a chart, the film or the embed appeared
+labels: [reuse]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the page
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything that was awkward to reuse?

@@ -1,0 +1,18 @@
+name: A figure looks wrong
+description: A number in the story, a chart or the film does not match its source
+labels: [figure]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The sentence, chart or frame, and the key from FIGURES.md if you know it
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What should it be, and what is that based on?
+      description: A link to the source helps most
+    validations:
+      required: true
