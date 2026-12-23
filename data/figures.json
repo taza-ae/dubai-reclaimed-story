@@ -649,5 +649,12 @@
   "unit": "times",
   "source": "dubai-from-space/data/built_by_epoch.csv",
   "how": "built_km2 2020 / 1990"
+ },
+ "picture.added": {
+  "value": 70.24000000000001,
+  "text": "70",
+  "unit": "km²",
+  "source": "taza-demos/demos/coastline/data/coast.bin",
+  "how": "land in the drawing, last year minus first (scripts/coast_vectors.py)"
  }
 }

@@ -183,6 +183,15 @@ def main():
     put("built.times", b(2020) / b(1990), n(b(2020) / b(1990)), Bf, "built_km2 2020 / 1990", "times")
 
     # ---------------------------------------------------------------- write
+    # ---------------------------------------------------------------- the drawing (made by scripts/coast_vectors.py)
+    cj = os.path.join(ROOT, "docs", "data", "coast.json")
+    if os.path.exists(cj):
+        with open(cj, encoding="utf-8") as fh:
+            pl = json.load(fh)["picture_land_km2"]
+        ys = sorted(pl, key=int)
+        put("picture.added", pl[ys[-1]] - pl[ys[0]], n(pl[ys[-1]] - pl[ys[0]], 0),
+            "taza-demos/demos/coastline/data/coast.bin", "land in the drawing, last year minus first (scripts/coast_vectors.py)")
+
     out = os.path.join(ROOT, "data")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "figures.json"), "w", encoding="utf-8") as fh:

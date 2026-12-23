@@ -92,3 +92,4 @@ built.1990,68.8,69,km²,dubai-from-space/data/built_by_epoch.csv,"built_km2, epo
 built.2000,117.58,118,km²,dubai-from-space/data/built_by_epoch.csv,"built_km2, epoch 2000 (observed)"
 built.2020,173.76,174,km²,dubai-from-space/data/built_by_epoch.csv,"built_km2, epoch 2020 (interpolated)"
 built.times,2.5256,2.5,times,dubai-from-space/data/built_by_epoch.csv,built_km2 2020 / 1990
+picture.added,70.24,70,km²,taza-demos/demos/coastline/data/coast.bin,"land in the drawing, last year minus first (scripts/coast_vectors.py)"
