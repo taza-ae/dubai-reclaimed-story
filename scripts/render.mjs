@@ -2,7 +2,7 @@
 /* Render the pictures that are made from the page itself: the film (MP4 and GIF), the still pictures the page shows
    when scripts are off, the picture for link previews and PNG copies of the SVG charts.
 
-     node scripts/render.mjs stills     docs/img/steps/*.webp, docs/img/og.jpg, docs/loop/poster.jpg
+     node scripts/render.mjs stills     docs/img/steps/*.webp, docs/loop/poster.jpg, docs/img/og.jpg, img/cover.png
      node scripts/render.mjs film       docs/loop/dubai-coast-1984-2026.mp4 and .gif
      node scripts/render.mjs charts     docs/charts/*.png from the SVG files
      node scripts/render.mjs all
@@ -101,10 +101,14 @@ async function stills(b, base) {
   await b.open(base + `film.html?t=${SECONDS - 0.05}`, 540, 540);
   await b.run(PAINTED);
   await b.shot(path.join(DOCS, 'loop', 'poster.jpg'), 'jpeg', 86);
-  if (fs.existsSync(path.join(DOCS, 'og.html'))) {
-    await b.open(base + 'og.html', 1200, 630, 1);
+  /* the same card four times: link preview, README cover, repository card, title frame of the film */
+  for (const [w, h, file, format, q] of [[1200, 630, path.join(DOCS, 'img', 'og.jpg'), 'jpeg', 88],
+    [1600, 800, path.join(ROOT, 'img', 'cover.png'), 'png'], [1280, 640, path.join(ROOT, '.github', 'social-preview.png'), 'png'],
+    [1080, 1080, path.join(DOCS, 'loop', 'title.jpg'), 'jpeg', 88]]) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    await b.open(base + 'card.html?shot=cover', w, h, 1);
     await b.run(PAINTED); await sleep(300);
-    await b.shot(path.join(DOCS, 'img', 'og.jpg'), 'jpeg', 88);
+    await b.shot(file, format, q);
   }
   console.log('stills done');
 }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-own data-seconds="7">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The coast Dubai built: cover picture | Taza</title>
+<link rel="stylesheet" href="film.css">
+<style>
+/* One layout for the link preview, the README cover, the repository card and the title frame of the film.
+   The sea and the octopus are an illustration; the coast on top of it is the real outline, drawn by story.js. */
+body.film{font-size:1vw;background:#061826;isolation:isolate}
+.c-sea{position:absolute;inset:0;background:url(img/art/sea-octopus.jpg) left 78%/cover no-repeat;filter:brightness(1.5) saturate(1.05)}
+#film{left:auto;right:-2%;top:-4%;width:64%;height:108%;mix-blend-mode:lighten}
+.c-text{position:absolute;left:4.6%;top:8.5%;width:46%}
+.c-mark{font-size:5.6em;line-height:1;font-weight:600;color:#7fd6c2;letter-spacing:-.03em}
+.c-title{font-size:3.5em;line-height:1.04;letter-spacing:-.03em;font-weight:600;margin-top:.5em;color:#eef4f2}
+.c-sub{font-size:1.7em;line-height:1.3;color:#c3d3d6;margin-top:.55em;max-width:20em}
+.c-src{position:absolute;right:2.6%;bottom:4%;font-size:1.15em;color:#a9bcc2}
+@media (max-aspect-ratio:5/4){
+  body.film{font-size:1.7vw}
+  .c-sea{top:42%;background-position:-12% 100%;background-size:auto 72%;-webkit-mask-image:linear-gradient(#0000 30%,#000 72%);mask-image:linear-gradient(#0000 30%,#000 72%)}
+  #film{right:-5%;top:15%;width:86%;height:86%}
+  .c-text{top:5%;width:90%}
+}
+</style>
+</head>
+<body class="film">
+<div class="c-sea"></div>
+<canvas id="film" aria-hidden="true"></canvas>
+<div class="c-text">
+  <p class="c-mark">taza.ae</p>
+  <h1 class="c-title">The coast Dubai&nbsp;built</h1>
+  <p class="c-sub">Dubai's shoreline, year by year, measured from space</p>
+</div>
+<p class="c-src">Coast: Landsat · Sentinel-2. Octopus and sea: illustration</p>
+<div class="f-head" hidden><b id="f-year"></b><p><span id="f-km"></span><small id="f-note"></small></p></div>
+<script src="story.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

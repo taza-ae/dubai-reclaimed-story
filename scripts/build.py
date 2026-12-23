@@ -22,7 +22,7 @@ PAGES = "https://taza-ae.github.io/dubai-reclaimed-story/"
 CANONICAL = PAGES
 LOOP_SECONDS = 7
 PAGE_FILES = {"index.html": "index.html", "method.html": "method/index.html", "embed.html": "embed/index.html",
-              "film.html": "film.html"}
+              "film.html": "film.html", "card.html": "card.html"}
 
 
 def gz(path):
