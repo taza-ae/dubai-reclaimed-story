@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Method: how the coast Dubai built was measured | Taza</title>
+<meta name="description" content="Where every figure of the story comes from, how the shoreline is traced from Landsat and Sentinel-2 pictures, why official and satellite sizes differ, and what the method cannot tell you.">
+<link rel="canonical" href="{{site.canonical}}method/">
+<meta name="theme-color" content="#061826">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../story.css">
+</head>
+<body class="doc">
+<header class="top solid">
+  <a class="mark" href="https://taza.ae/" aria-label="Taza: a free map of Dubai homes">taza.ae</a>
+  <nav aria-label="Page">
+    <a href="../#use">Charts and embed</a>
+    <a href="../#data">Data</a>
+    <a href="../">The story</a>
+  </nav>
+</header>
+
+<main class="plain first">
+  <div class="wrap text">
+    <p class="chap">Method</p>
+    <h1>How the coast was measured</h1>
+    <p class="lead">The story has no data of its own. It takes three open datasets by Taza, works every figure out again with one script, and draws the coast from the same satellite masks. This page says what was done, in the order it was done, and where it can go wrong.</p>
+
+    <h2 id="sources">1. Where the numbers come from</h2>
+    <p>Each source is pinned to one commit and checked by its SHA-256 before anything is computed (<code>sources/LOCK.json</code>).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>What</th><th>File</th><th>Made from</th></tr></thead>
+      <tbody>
+        <tr><td>New land per year, whole coast and ten zones</td><td><a href="https://github.com/taza-ae/dubai-coastline/blob/main/land_added.csv">dubai-coastline/land_added.csv</a></td><td>Landsat 5, 7, 8, 9 ({{coast.first_year}}–{{coast.last_year}}) and Sentinel-2 (2017–{{coast.last_year}})</td></tr>
+        <tr><td>How many satellite pictures were read</td><td><a href="https://github.com/taza-ae/dubai-coastline/blob/main/scenes.csv">dubai-coastline/scenes.csv</a></td><td>{{scenes.all}} listed, {{scenes.used}} used</td></tr>
+        <tr><td>Each island: first year seen, sizes, stated size</td><td><a href="https://github.com/taza-ae/dubai-islands/blob/main/data/islands.csv">dubai-islands/data/islands.csv</a></td><td>The same masks, plus published figures with their sources</td></tr>
+        <tr><td>How many pieces of land there are</td><td><a href="https://github.com/taza-ae/dubai-islands/blob/main/data/counts.csv">dubai-islands/data/counts.csv</a></td><td>Sentinel-2, {{coast.last_year}}</td></tr>
+        <tr><td>Green area per dry season</td><td><a href="https://github.com/taza-ae/dubai-from-space/blob/main/data/green_by_year.csv">dubai-from-space/data/green_by_year.csv</a></td><td>Landsat, a vegetation index over a threshold</td></tr>
+        <tr><td>Built-up surface per epoch</td><td><a href="https://github.com/taza-ae/dubai-from-space/blob/main/data/built_by_epoch.csv">dubai-from-space/data/built_by_epoch.csv</a></td><td>Global Human Settlement Layer (European Commission, JRC)</td></tr>
+        <tr><td>The drawing of the coast</td><td><a href="https://github.com/taza-ae/taza-demos/tree/main/demos/coastline/data">taza-demos/demos/coastline/data</a></td><td>The yearly sea masks of dubai-coastline, packed for its explorer</td></tr>
+      </tbody>
+    </table></div>
+    <p>The full list, figure by figure, with the file, the rule and the value, is in <a href="https://github.com/taza-ae/dubai-reclaimed-story/blob/main/FIGURES.md">FIGURES.md</a>. No number is typed into the page by hand: the text holds placeholders that the build fills from that list, and a test fails if the two ever differ.</p>
+
+    <h2 id="coast">2. How a shoreline is traced</h2>
+    <p>For each year, every clear Landsat picture of the dry months is turned into a water index, and the middle value of the year is taken pixel by pixel. That removes boats, waves, passing cloud and most of the tide. A pixel is land if the index says so. The land of {{coast.first_year}} is the starting line; everything seaward of it that is dry in a later year is counted as new land for that year. 1985 has no clear picture and is left out.</p>
+    <p>The full recipe, with thresholds and checks, is in the <a href="https://github.com/taza-ae/dubai-coastline/blob/main/METHOD.md">method of dubai-coastline</a>.</p>
+
+    <h2 id="two">3. Two satellites, two answers</h2>
+    <p>Landsat has 30&nbsp;m pixels and one steady series since {{coast.first_year}}. Sentinel-2 has 10&nbsp;m pixels and starts in 2017. A pixel that is half sand and half water often counts as land, and a coarse pixel has more of those, so Landsat reads more: {{coast.added_landsat}}&nbsp;km² for the whole coast in {{coast.last_year}} against {{coast.added_s2}}&nbsp;km² on Sentinel-2. The gap of {{coast.sensor_gap}}&nbsp;km² is largest where land is thin: The World reads {{world.landsat}}&nbsp;km² on Landsat and {{world.s2}}&nbsp;km² on Sentinel-2.</p>
+    <p>The story therefore gives a range for totals, uses Landsat for anything that compares years, and uses Sentinel-2 where the present size matters. Before 2002 the whole-coast figure moves between {{coast.quiet_low}} and {{coast.quiet_high}}&nbsp;km² with no building at all. Read that as the noise of the method: changes smaller than about {{coast.quiet_span}}&nbsp;km² for the whole coast mean nothing.</p>
+
+    <h2 id="official">4. Official sizes and satellite sizes</h2>
+    <p>Where a developer or a contractor has published a size, the story shows it beside the satellite one. They rarely match, and neither is wrong:</p>
+    <ul>
+      <li><b>Palm Jumeirah.</b> {{palm.official}}&nbsp;km² as stated by the developer ({{palm.official_ha}} hectares of land); {{palm.dredger}}&nbsp;km² as stated by the dredging contractor; {{palm.s2}}&nbsp;±&nbsp;{{palm.s2_error}}&nbsp;km² of dry ground on Sentinel-2; {{palm.landsat}}&nbsp;km² on Landsat; {{palm.footprint}}&nbsp;km² if a line is drawn around the whole shape with the water inside. A satellite counts beaches, the rock of the breakwater and the bridge; a developer counts land that can be built on or sold.</li>
+      <li><b>Palm Jebel Ali.</b> {{pja.official}}&nbsp;km² stated at the {{pja.relaunched}} relaunch; {{pja.s2}} to {{pja.landsat}}&nbsp;km² seen from space, which includes sand that is being moved.</li>
+      <li><b>Dubai Islands.</b> {{dubai_islands.official}}&nbsp;km² stated; {{dubai_islands.s2}} to {{dubai_islands.landsat}}&nbsp;km² seen, because the zone of the measurement stops at the 1984 shoreline and the plan is not yet filled.</li>
+    </ul>
+    <p>Every stated figure is quoted with its source in <a href="https://github.com/taza-ae/dubai-islands/blob/main/data/sources.csv">dubai-islands/data/sources.csv</a>.</p>
+
+    <h2 id="picture">5. How the moving picture is made</h2>
+    <p>The public shoreline files switch from Landsat to Sentinel-2 in 2017. Drawn one after another they would show the coast shrinking by {{coast.sensor_gap}}&nbsp;km² that year, which never happened. So the picture uses one consistent record instead: the grid published with the coastline explorer in <a href="https://github.com/taza-ae/taza-demos">taza-demos</a>, in which each 10&nbsp;m cell stores what it was in {{coast.first_year}} and the years it changed. It follows the Landsat series for the timing and the Sentinel-2 picture of {{coast.last_year}} for the final shape.</p>
+    <p><code>scripts/coast_vectors.py</code> turns that grid into outlines: one for the land of {{coast.first_year}}, then one set of patches for each year's gains and losses, simplified to 7&nbsp;m. The page paints them in order. The colour of a patch in the "tree rings" view is the year it first stayed dry.</p>
+    <p>The picture is for looking, not for measuring: its own land total in {{coast.last_year}} comes to {{picture.added}}&nbsp;km², between the two satellites. All figures in the text come from the tables.</p>
+
+    <h2 id="inland">6. Roofs and green</h2>
+    <p>Built-up surface is the area under buildings in the Global Human Settlement Layer: {{built.1990}}&nbsp;km² in 1990 and {{built.2000}}&nbsp;km² in 2000 are observed, {{built.2020}}&nbsp;km² in 2020 is that layer's own model between observations. Green is the area where a vegetation index passes a threshold in the dry season, so it catches irrigated parks, farms, golf courses and gardens, and misses thin planting. The story compares three-year means ({{green.early}}&nbsp;km² around 1988, {{green.late}}&nbsp;km² around 2022) because single years swing with rain: {{green.peak}}&nbsp;km² in {{green.peak_year}}. With a stricter or looser threshold the growth is {{green.times_low}} to {{green.times_high}} times.</p>
+
+    <h2 id="limits">7. What this cannot tell you</h2>
+    <ul>
+      <li>It measures dry ground seen from above. It says nothing about plots, ownership, permits or what is built.</li>
+      <li>Tide is averaged out, not removed. Low, flat sand can count as land in one year and sea in the next.</li>
+      <li>"First seen" is the first year a patch stays dry in the yearly picture. Dredging starts earlier, under water, and reported dates are given beside it where they exist.</li>
+      <li>Zones are boxes around projects. A little land of a neighbour can fall inside, and the zones do not add up to the whole coast.</li>
+      <li>Land lost to the sea or cut for canals is counted as a loss: the Creek extension and Dubai Water Canal come to {{canal.landsat}} to {{canal.s2}}&nbsp;km².</li>
+    </ul>
+
+    <h2 id="rebuild">8. Build it yourself</h2>
+<pre>git clone https://github.com/taza-ae/dubai-reclaimed-story
+cd dubai-reclaimed-story
+python3 scripts/fetch_sources.py     # checks the pinned source files
+python3 scripts/build.py             # figures, FIGURES.md and the pages
+python3 scripts/charts.py            # the three charts
+python3 -m unittest discover tests   # every figure against its source</pre>
+    <p>The outlines, the film and the still pictures need more tools (Python with numpy, rasterio and shapely; Node, Chrome and ffmpeg). The README lists the commands.</p>
+
+    <h2 id="licence">9. Licence and credit</h2>
+    <p>Text, charts, film and outlines: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Credit line: <b>Source: Taza (https://taza.ae), dubai-reclaimed-story</b>. Contains Landsat data, courtesy of the U.S. Geological Survey, and modified Copernicus Sentinel data. Built-up surface: GHSL, European Commission, Joint Research Centre.</p>
+    <p><a class="btn" href="../">Back to the story</a> <a class="btn ghost" href="https://taza.ae/">Open the map of Dubai homes</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><a class="mark" href="https://taza.ae/">taza.ae</a></p>
+    <p>Taza is a Dubai company that makes a free map of Dubai homes and publishes open data about the city.</p>
+    <p><a href="https://github.com/taza-ae/dubai-reclaimed-story">Source code</a> · <a href="../">The story</a> · <a href="https://taza.ae/open-data/">More open data</a></p>
+  </div>
+</footer>
+</body>
+</html>
