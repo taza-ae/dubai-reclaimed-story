@@ -1,0 +1,4 @@
+# Only scripts/coast_vectors.py needs these. Everything else runs on the standard library.
+numpy>=1.26
+rasterio>=1.3
+shapely>=2.0

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), dubai-reclaimed-story. Landsat imagery courtesy of the U.S. Geological Survey; contains modified Copernicus Sentinel data (2017-2026). If you use the story, its charts, film or embed, please link to https://taza.ae."
+type: software
+title: "The coast Dubai built: Dubai's shoreline from 1984 to 2026 as a scroll story, with charts, a film and an embed"
+abstract: >-
+  A scroll-driven visual story of how Dubai's coast changed between 1984 and 2026, for general readers and
+  journalists. Between 68 (Sentinel-2) and 80 (Landsat) km2 of land was added, 78% of it between 2003 and
+  2010. The page draws every year from open satellite masks, shows official and satellite sizes side by side
+  and explains why they differ. It comes with three reusable charts, a seven-second film (MP4 and GIF), an
+  embed, a method page and a table that traces every figure to a file in Taza's open datasets dubai-coastline,
+  dubai-islands and dubai-from-space.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/dubai-reclaimed-story"
+license: CC-BY-4.0
+keywords:
+  - Dubai
+  - UAE
+  - land reclamation
+  - coastline
+  - Palm Jumeirah
+  - Palm Jebel Ali
+  - The World islands
+  - Dubai Islands
+  - Landsat
+  - Sentinel-2
+  - scrollytelling
+  - data journalism
+  - remote sensing
+  - open data
