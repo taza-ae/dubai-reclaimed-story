@@ -196,11 +196,15 @@
   /* ---------- the opening: the film on a loop ---------- */
   function hero() {
     var c = D.getElementById('hero-map'); if (!c) return;
-    var m = Map(c), yEl = D.getElementById('hero-year'), kEl = D.getElementById('hero-km'), t0 = 0, on = false, raf = 0;
+    var m = Map(c), yEl = D.getElementById('hero-year'), kEl = D.getElementById('hero-km'), by = D.querySelector('.hero .by'), hud = D.querySelector('.hero-hud'), t0 = 0, on = false, raf = 0;
     var b = boxState('all');
     function pad() {
       var r = c.getBoundingClientRect();
-      return r.width < 760 ? { l: 6, r: 6, t: r.height * 0.5, b: 46 } : { l: r.width * 0.42, r: 30, t: 70, b: 50 };
+      if (r.width >= 860) return { l: r.width * 0.42, r: 30, t: 70, b: 50 };
+      /* narrow screens: the drawing starts under the last line of text, however tall the text is */
+      var top = by ? by.getBoundingClientRect().bottom - r.top + 22 : r.height * 0.5;
+      if (hud) hud.style.top = Math.round(top - 6) + 'px';
+      return { l: 6, r: 6, t: top, b: 62 };
     }
     function frame(now) {
       if (!t0) t0 = now;

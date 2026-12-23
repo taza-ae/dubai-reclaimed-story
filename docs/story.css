@@ -38,7 +38,7 @@ img,video{height:auto}
 h1{font-size:clamp(40px,11.5vw,88px);line-height:.98;letter-spacing:-.035em;margin:12px 0 16px;text-wrap:balance}
 .deck{font-size:clamp(16.5px,4.3vw,20px);line-height:1.45;color:var(--ink);max-width:33em;text-wrap:pretty}
 .by{margin-top:14px;font-size:14px;color:var(--soft)}
-.hero-hud{position:absolute;z-index:2;right:var(--pad);bottom:56px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.hero-hud{position:absolute;z-index:2;left:var(--pad);top:62%;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .hero-hud b{font-size:44px;line-height:1;letter-spacing:-.03em}
 .hero-hud span{font-size:14px;color:var(--soft)}
 .hero-hud i{font-style:normal;color:var(--mint);font-weight:600;font-size:17px}
@@ -169,7 +169,7 @@ summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
   .hero{justify-content:center}
   .hero-text{padding:60px var(--pad) 60px;max-width:min(46vw,680px)}
   h1{font-size:clamp(56px,6.6vw,104px)}
-  .hero-hud{left:auto;right:var(--pad);bottom:34px;flex-direction:column;align-items:flex-end;gap:2px}
+  .hero-hud{left:auto;top:auto!important;right:var(--pad);bottom:34px;flex-direction:column;align-items:flex-end;gap:2px}
   .hero-hud b{font-size:84px}
   .hero-hud span{font-size:16px}
   .down{right:auto;left:var(--pad);bottom:30px}
@@ -216,3 +216,13 @@ summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
 .tablewrap th,.tablewrap td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
 .tablewrap th{font-weight:600;color:var(--soft);font-size:13px}
 .tablewrap tr:last-child td{border-bottom:0}
+
+/* short phone screens: tighter text, so the drawing keeps its room */
+@media (max-width:859px) and (max-height:700px){
+  .hero-text{padding-top:66px}
+  .hero h1{margin:8px 0 10px;font-size:clamp(34px,10vw,40px)}
+  .deck{font-size:16px;line-height:1.4}
+  .by{margin-top:8px}
+  .hero-hud b{font-size:36px}
+  .hero-hud span{font-size:13px}
+}
