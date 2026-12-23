@@ -76,11 +76,10 @@
       waiting.forEach(function (f) { f(); }); waiting = [];
     });
   }
+  /* the figure of the year on display, exactly as in the table: never a value between two years */
   function added(zone, year) {
-    var ys = story.years, v = story.added[zone || 'all'];
-    if (year <= ys[0]) return v[0];
-    for (var i = 1; i < ys.length; i++) if (year <= ys[i]) return v[i - 1] + (v[i] - v[i - 1]) * (year - ys[i - 1]) / (ys[i] - ys[i - 1]);
-    return v[v.length - 1];
+    var ys = story.years, v = story.added[zone || 'all'], i = ys.indexOf(shownYear(year));
+    return v[i < 0 ? (year < ys[0] ? 0 : v.length - 1) : i];
   }
   function shownYear(y) { var r = Math.round(y); return r === 1985 ? (y < 1985 ? 1984 : 1986) : r; }
 

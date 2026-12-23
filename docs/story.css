@@ -38,17 +38,17 @@ img,video{height:auto}
 h1{font-size:clamp(40px,11.5vw,88px);line-height:.98;letter-spacing:-.035em;margin:12px 0 16px;text-wrap:balance}
 .deck{font-size:clamp(16.5px,4.3vw,20px);line-height:1.45;color:var(--ink);max-width:33em;text-wrap:pretty}
 .by{margin-top:14px;font-size:14px;color:var(--soft)}
-.hero-hud{position:absolute;z-index:2;left:var(--pad);bottom:58px;display:flex;align-items:baseline;gap:12px}
+.hero-hud{position:absolute;z-index:2;right:var(--pad);bottom:56px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .hero-hud b{font-size:44px;line-height:1;letter-spacing:-.03em}
 .hero-hud span{font-size:14px;color:var(--soft)}
 .hero-hud i{font-style:normal;color:var(--mint);font-weight:600;font-size:17px}
-.down{position:absolute;z-index:2;right:var(--pad);bottom:22px;display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--soft);text-decoration:none;padding:8px 0}
+.down{position:absolute;z-index:2;right:var(--pad);bottom:14px;display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--soft);text-decoration:none;padding:8px 0}
 .down svg{animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 .wide-only{display:none}
 .no-js .hero canvas,.no-js .hero-hud{display:none}
 .no-js .hero{min-height:0;padding-bottom:28px}
-.no-js .hero-still{display:block;width:min(100%,720px);margin:22px auto 0;border-radius:var(--r)}
+.no-js .hero-still{display:block;width:min(100%,720px);margin:64px auto 0;border-radius:var(--r)}
 .no-js .down{display:none}
 
 /* the story: a map that stays, text that passes */

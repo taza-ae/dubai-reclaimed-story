@@ -43,7 +43,7 @@
     <p>The full list, figure by figure, with the file, the rule and the value, is in <a href="https://github.com/taza-ae/dubai-reclaimed-story/blob/main/FIGURES.md">FIGURES.md</a>. No number is typed into the page by hand: the text holds placeholders that the build fills from that list, and a test fails if the two ever differ.</p>
 
     <h2 id="coast">2. How a shoreline is traced</h2>
-    <p>For each year, every clear Landsat picture of the dry months is turned into a water index, and the middle value of the year is taken pixel by pixel. That removes boats, waves, passing cloud and most of the tide. A pixel is land if the index says so. The land of 1984 is the starting line; everything seaward of it that is dry in a later year is counted as new land for that year. 1985 has no clear picture and is left out.</p>
+    <p>For each year, clear Landsat pictures are picked from all seasons, and two water indices with fixed thresholds decide for every pixel of every picture whether it is wet. A pixel counts as sea if it is wet at least half the time. That removes boats, waves and passing cloud, and averages the tide. The land of 1984 is the starting line; everything seaward of it that is dry in a later year is counted as new land for that year. 1985 has no clear picture and is left out.</p>
     <p>The full recipe, with thresholds and checks, is in the <a href="https://github.com/taza-ae/dubai-coastline/blob/main/METHOD.md">method of dubai-coastline</a>.</p>
 
     <h2 id="two">3. Two satellites, two answers</h2>
@@ -53,9 +53,9 @@
     <h2 id="official">4. Official sizes and satellite sizes</h2>
     <p>Where a developer or a contractor has published a size, the story shows it beside the satellite one. They rarely match, and neither is wrong:</p>
     <ul>
-      <li><b>Palm Jumeirah.</b> 5.6&nbsp;km² as stated by the developer (560 hectares of land); 7&nbsp;km² as stated by the dredging contractor; 7.8&nbsp;±&nbsp;0.6&nbsp;km² of dry ground on Sentinel-2; 9.3&nbsp;km² on Landsat; 19&nbsp;km² if a line is drawn around the whole shape with the water inside. A satellite counts beaches, the rock of the breakwater and the bridge; a developer counts land that can be built on or sold.</li>
+      <li><b>Palm Jumeirah.</b> 5.6&nbsp;km² as stated by the developer (560 hectares of land); 7&nbsp;km² as stated by the dredging contractor; 7.8&nbsp;±&nbsp;0.6&nbsp;km² of dry ground on Sentinel-2; 9.3&nbsp;km² on Landsat; 19&nbsp;km² if a line is drawn around the whole shape with the water inside. A satellite counts beaches, the rock of the breakwater and the bridge; the developer's figure is described as land area, and the contractor's as new land reclaimed.</li>
       <li><b>Palm Jebel Ali.</b> 13.4&nbsp;km² stated at the 2023 relaunch; 16.7 to 17.5&nbsp;km² seen from space, which includes sand that is being moved.</li>
-      <li><b>Dubai Islands.</b> 18.6&nbsp;km² stated; 15.2 to 15.4&nbsp;km² seen, because the zone of the measurement stops at the 1984 shoreline and the plan is not yet filled.</li>
+      <li><b>Dubai Islands.</b> 18.6&nbsp;km² stated; 15.2 to 15.4&nbsp;km² seen. The stated figure is for the finished plan, and part of that plan is not yet above water.</li>
     </ul>
     <p>Every stated figure is quoted with its source in <a href="https://github.com/taza-ae/dubai-islands/blob/main/data/sources.csv">dubai-islands/data/sources.csv</a>.</p>
 

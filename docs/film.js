@@ -22,7 +22,7 @@
   };
   function pad() {
     var r = c.getBoundingClientRect(), s = Math.min(r.width, r.height);
-    return { l: s * 0.02, r: s * 0.02, t: Math.max(84, s * 0.17), b: Math.max(30, s * 0.055) };
+    return { l: s * 0.02, r: s * 0.02, t: Math.max(84, s * 0.17), b: D.querySelector('.f-play') && r.width <= 420 ? 84 : Math.max(30, s * 0.055) };
   }
   function state(o) {
     var b = T.boxState(o.view || 'all');

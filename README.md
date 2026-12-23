@@ -117,8 +117,8 @@ depending on the satellite. Land that is planned or still under water is not in 
 **Is Palm Jebel Ali bigger than Palm Jumeirah?** About twice: 16.7 against 7.8 km² on Sentinel-2. Its area barely
 changed from 2010 to 2022 (0.9 km²).
 
-**Why do your numbers differ from official ones?** Official figures count land to build on or sell; a satellite counts
-everything dry. Pixel size matters too. The [method page](https://taza-ae.github.io/dubai-reclaimed-story/method/) walks through it.
+**Why do your numbers differ from official ones?** Official figures are land area or the size of a finished plan; a satellite counts
+everything dry today, beaches and breakwaters included. Pixel size matters too. The [method page](https://taza-ae.github.io/dubai-reclaimed-story/method/) walks through it.
 
 **Can I use the charts and the film?** Yes, in any medium, commercial included, with the credit line below.
 

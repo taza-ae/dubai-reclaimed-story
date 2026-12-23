@@ -114,6 +114,11 @@ class Pages(unittest.TestCase):
         for img in re.findall(r"<img[^>]+>", html):
             self.assertRegex(img, r'alt="[^"]{12,}', img[:80])
 
+    def test_the_counter_never_shows_a_value_between_two_years(self):
+        js = read("docs", "story.js")
+        body = js[js.index("function added("):js.index("function shownYear(")]
+        self.assertIn("ys.indexOf(shownYear(year))", body)
+
     def test_shapes_cover_every_year(self):
         coast = json.loads(read("docs", "data", "coast.json"))
         story = json.loads(read("docs", "data", "story.json"))

@@ -130,8 +130,8 @@ def palm_sizes(th):
             "Area in km². The answer depends on who measures, with what, and whether the water inside counts.",
             "Source: Taza (taza.ae), from Sentinel-2 and Landsat; official figures as published by Nakheel and Royal IHC")
     rows = [
-        ("Developer's figure", "Nakheel, land for building", v("palm.official"), t("palm.official"), "b"),
-        ("Dredging contractor's figure", "Royal IHC", v("palm.dredger"), t("palm.dredger"), "b"),
+        ("Developer's figure", "Nakheel, land area", v("palm.official"), t("palm.official"), "b"),
+        ("Dredging contractor's figure", "Royal IHC, new land reclaimed", v("palm.dredger"), t("palm.dredger"), "b"),
         ("Satellite, 10 m pixels", f'Sentinel-2, give or take {t("palm.s2_error")}', v("palm.s2"), t("palm.s2"), "a"),
         ("Satellite, 30 m pixels", "Landsat, coarser, so the edge is fatter", v("palm.landsat"), t("palm.landsat"), "a"),
         ("Whole footprint", "the outline with the water inside the crescent", v("palm.footprint"), t("palm.footprint"), "a"),
