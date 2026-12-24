@@ -69,14 +69,30 @@ def main():
         f"the four largest projects / whole coast, Landsat, {last}", "%")
     put("coast.sensor_gap", L("all", last) - S("all", last), n(L("all", last) - S("all", last), 0), C,
         f"Landsat minus Sentinel-2, whole coast, {last}")
+    gaps = [L("all", y) - S("all", y) for y in years if ("all", y, "Sentinel-2") in added]
+    put("coast.sensor_gap_low", min(gaps), n(min(gaps), 0), C, "Landsat minus Sentinel-2, whole coast, smallest gap of the years both have")
+    put("coast.sensor_gap_high", max(gaps), n(max(gaps), 0), C, "Landsat minus Sentinel-2, whole coast, largest gap of the years both have")
+    fall = min(steps, key=steps.get)
+    put("coast.drop_max", -steps[fall], n(-steps[fall], 0), C,
+        "largest fall of the whole-coast Landsat figure from one year to the next, rounded to a whole km² in the text")
+    put("coast.drop_year", fall, str(fall), C, "year of that fall", "year")
+    s_first = min(y for y in years if ("all", y, "Sentinel-2") in added)
+    put("coast.s2_first", s_first, str(s_first), C, "first year with a Sentinel-2 figure", "year")
+    switch = L("all", s_first - 1) - S("all", s_first)
+    put("coast.switch_drop", switch, n(switch, 0), C,
+        f"Landsat {s_first - 1} minus Sentinel-2 {s_first}, whole coast: the false fall of a series that changes satellite")
     put("canal.landsat", L("creek-extension-and-canal", last), n(L("creek-extension-and-canal", last)), C,
         f"zone creek-extension-and-canal, Landsat, {last}")
     put("canal.s2", S("creek-extension-and-canal", last), n(S("creek-extension-and-canal", last)), C,
         f"zone creek-extension-and-canal, Sentinel-2, {last}")
 
+    with open(os.path.join(SRC, "dubai-coastline/zones.geojson"), encoding="utf-8") as fh:
+        zone_file = json.load(fh)
     names = {r["properties"]["zone"]: r["properties"]["name"]
-             for r in json.load(open(os.path.join(SRC, "dubai-coastline/zones.geojson")))["features"]}
+             for r in zone_file["features"]}
     zones = sorted(names, key=lambda z: -L(z, last))
+    words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
+    put("coast.zones", len(zones), words[len(zones)], "dubai-coastline/zones.geojson", "zones in the file", "zones")
     for z in zones:
         put(f"zone.{z}.landsat", L(z, last), n(L(z, last)), C, f"zone {z}, Landsat, {last}")
         put(f"zone.{z}.s2", S(z, last), n(S(z, last)), C, f"zone {z}, Sentinel-2, {last}")
@@ -99,7 +115,7 @@ def main():
     pj = "palm-jumeirah"
     put("palm.official", off(pj), n(off(pj)), I, "palm-jumeirah, area_official_km2, first figure (Nakheel, 560 hectares)")
     put("palm.official_ha", off(pj) * 100, n(off(pj) * 100, 0), I, "the same in hectares", "ha")
-    put("palm.dredger", off(pj, 1), n(off(pj, 1), 0), I, "palm-jumeirah, area_official_km2, second figure (Royal IHC, 700 hectares)")
+    put("palm.dredger", off(pj, 1), n(off(pj, 1), 0), I, "palm-jumeirah, area_official_km2, second figure (Royal IHC, maker of the dredging ships, 700 hectares)")
     put("palm.s2", f(pj, "area_km2"), n(f(pj, "area_km2")), I, "palm-jumeirah, area_km2 (Sentinel-2, 10 m)")
     put("palm.s2_error", f(pj, "area_error_km2"), n(f(pj, "area_error_km2")), I, "palm-jumeirah, area_error_km2 (half a pixel along the outline)")
     put("palm.landsat", f(pj, "area_landsat_km2"), n(f(pj, "area_landsat_km2")), I, "palm-jumeirah, area_landsat_km2 (Landsat, 30 m)")
@@ -142,6 +158,11 @@ def main():
     put("dubai_islands.s2", S(di, last), n(S(di, last)), C, f"zone dubai-islands, Sentinel-2, {last}")
     put("dubai_islands.official", off(di), n(off(di)), I, "dubai-islands, area_official_km2, first figure (Nakheel)")
     put("dubai_islands.added_2010", L(di, 2010), n(L(di, 2010)), C, "zone dubai-islands, Landsat, 2010")
+
+    ni = "naia-island"
+    put("naia.landsat", L(ni, last), n(L(ni, last)), C, f"zone naia-island, Landsat, {last}")
+    put("naia.s2", S(ni, last), n(S(ni, last)), C, f"zone naia-island, Sentinel-2, {last}")
+    put("naia.first_seen", int(isl[ni]["first_year_seen"]), isl[ni]["first_year_seen"], I, "naia-island, first_year_seen", "year")
 
     K = "dubai-islands/data/counts.csv"
     cnt = [r for r in rows(K) if r["year"] == str(last) and r["source"] == "Sentinel-2"

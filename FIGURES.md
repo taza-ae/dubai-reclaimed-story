@@ -21,8 +21,15 @@ Made by `scripts/figures.py` from the files in `sources/` (pinned copies of the 
 | `coast.big4` | 51.43 | 51 km² | `dubai-coastline/land_added.csv` | Palm Jebel Ali + Dubai Islands + Palm Jumeirah + The World, Landsat, 2026 |
 | `coast.big4_share` | 64.2634 | 64 % | `dubai-coastline/land_added.csv` | the four largest projects / whole coast, Landsat, 2026 |
 | `coast.sensor_gap` | 12.06 | 12 km² | `dubai-coastline/land_added.csv` | Landsat minus Sentinel-2, whole coast, 2026 |
+| `coast.sensor_gap_low` | 6.17 | 6 km² | `dubai-coastline/land_added.csv` | Landsat minus Sentinel-2, whole coast, smallest gap of the years both have |
+| `coast.sensor_gap_high` | 15.62 | 16 km² | `dubai-coastline/land_added.csv` | Landsat minus Sentinel-2, whole coast, largest gap of the years both have |
+| `coast.drop_max` | 3.94 | 4 km² | `dubai-coastline/land_added.csv` | largest fall of the whole-coast Landsat figure from one year to the next, rounded to a whole km² in the text |
+| `coast.drop_year` | 2011 | 2011 year | `dubai-coastline/land_added.csv` | year of that fall |
+| `coast.s2_first` | 2017 | 2017 year | `dubai-coastline/land_added.csv` | first year with a Sentinel-2 figure |
+| `coast.switch_drop` | 11.33 | 11 km² | `dubai-coastline/land_added.csv` | Landsat 2016 minus Sentinel-2 2017, whole coast: the false fall of a series that changes satellite |
 | `canal.landsat` | -0.55 | −0.6 km² | `dubai-coastline/land_added.csv` | zone creek-extension-and-canal, Landsat, 2026 |
 | `canal.s2` | -0.89 | −0.9 km² | `dubai-coastline/land_added.csv` | zone creek-extension-and-canal, Sentinel-2, 2026 |
+| `coast.zones` | 11 | eleven zones | `dubai-coastline/zones.geojson` | zones in the file |
 | `zone.palm-jebel-ali.landsat` | 17.47 | 17.5 km² | `dubai-coastline/land_added.csv` | zone palm-jebel-ali, Landsat, 2026 |
 | `zone.palm-jebel-ali.s2` | 16.67 | 16.7 km² | `dubai-coastline/land_added.csv` | zone palm-jebel-ali, Sentinel-2, 2026 |
 | `zone.dubai-islands.landsat` | 15.4 | 15.4 km² | `dubai-coastline/land_added.csv` | zone dubai-islands, Landsat, 2026 |
@@ -39,6 +46,8 @@ Made by `scripts/figures.py` from the files in `sources/` (pinned copies of the 
 | `zone.dubai-harbour.s2` | 1.06 | 1.1 km² | `dubai-coastline/land_added.csv` | zone dubai-harbour, Sentinel-2, 2026 |
 | `zone.jumeirah-bay.landsat` | 1.71 | 1.7 km² | `dubai-coastline/land_added.csv` | zone jumeirah-bay, Landsat, 2026 |
 | `zone.jumeirah-bay.s2` | 1.43 | 1.4 km² | `dubai-coastline/land_added.csv` | zone jumeirah-bay, Sentinel-2, 2026 |
+| `zone.naia-island.landsat` | 1.07 | 1.1 km² | `dubai-coastline/land_added.csv` | zone naia-island, Landsat, 2026 |
+| `zone.naia-island.s2` | 0.8 | 0.8 km² | `dubai-coastline/land_added.csv` | zone naia-island, Sentinel-2, 2026 |
 | `zone.bluewaters.landsat` | 0.51 | 0.5 km² | `dubai-coastline/land_added.csv` | zone bluewaters, Landsat, 2026 |
 | `zone.bluewaters.s2` | 0.4 | 0.4 km² | `dubai-coastline/land_added.csv` | zone bluewaters, Sentinel-2, 2026 |
 | `zone.creek-extension-and-canal.landsat` | -0.55 | −0.6 km² | `dubai-coastline/land_added.csv` | zone creek-extension-and-canal, Landsat, 2026 |
@@ -49,7 +58,7 @@ Made by `scripts/figures.py` from the files in `sources/` (pinned copies of the 
 | `islands.total_s2` | 60.55 | 61 km² | `dubai-islands/data/islands.csv` | sum of area_km2 (Sentinel-2, 10 m) |
 | `palm.official` | 5.6 | 5.6 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_official_km2, first figure (Nakheel, 560 hectares) |
 | `palm.official_ha` | 560.0 | 560 ha | `dubai-islands/data/islands.csv` | the same in hectares |
-| `palm.dredger` | 7.0 | 7 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_official_km2, second figure (Royal IHC, 700 hectares) |
+| `palm.dredger` | 7.0 | 7 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_official_km2, second figure (Royal IHC, maker of the dredging ships, 700 hectares) |
 | `palm.s2` | 7.79 | 7.8 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_km2 (Sentinel-2, 10 m) |
 | `palm.s2_error` | 0.57 | 0.6 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_error_km2 (half a pixel along the outline) |
 | `palm.landsat` | 9.28 | 9.3 km² | `dubai-islands/data/islands.csv` | palm-jumeirah, area_landsat_km2 (Landsat, 30 m) |
@@ -80,6 +89,9 @@ Made by `scripts/figures.py` from the files in `sources/` (pinned copies of the 
 | `dubai_islands.s2` | 15.21 | 15.2 km² | `dubai-coastline/land_added.csv` | zone dubai-islands, Sentinel-2, 2026 |
 | `dubai_islands.official` | 18.6 | 18.6 km² | `dubai-islands/data/islands.csv` | dubai-islands, area_official_km2, first figure (Nakheel) |
 | `dubai_islands.added_2010` | 14.76 | 14.8 km² | `dubai-coastline/land_added.csv` | zone dubai-islands, Landsat, 2010 |
+| `naia.landsat` | 1.07 | 1.1 km² | `dubai-coastline/land_added.csv` | zone naia-island, Landsat, 2026 |
+| `naia.s2` | 0.8 | 0.8 km² | `dubai-coastline/land_added.csv` | zone naia-island, Sentinel-2, 2026 |
+| `naia.first_seen` | 2026 | 2026 year | `dubai-islands/data/islands.csv` | naia-island, first_year_seen |
 | `world.sensor_gap` | 2.38 | 2.4 km² | `dubai-coastline/land_added.csv` | zone the-world, Landsat minus Sentinel-2, 2026 |
 | `coast.vs_roofs_1990` | 67.97 | 68 km² | `dubai-coastline/land_added.csv` | whole coast, Sentinel-2; set beside built.1990 in the text |
 | `pieces.all` | 200 | 200 pieces | `dubai-islands/data/counts.csv` | 2026, Sentinel-2, every link counts as land, pieces of 1 ha or more |

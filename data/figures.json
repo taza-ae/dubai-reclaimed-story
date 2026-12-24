@@ -118,6 +118,48 @@
   "source": "dubai-coastline/land_added.csv",
   "how": "Landsat minus Sentinel-2, whole coast, 2026"
  },
+ "coast.sensor_gap_low": {
+  "value": 6.1699999999999875,
+  "text": "6",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "Landsat minus Sentinel-2, whole coast, smallest gap of the years both have"
+ },
+ "coast.sensor_gap_high": {
+  "value": 15.620000000000005,
+  "text": "16",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "Landsat minus Sentinel-2, whole coast, largest gap of the years both have"
+ },
+ "coast.drop_max": {
+  "value": 3.9399999999999977,
+  "text": "4",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "largest fall of the whole-coast Landsat figure from one year to the next, rounded to a whole km² in the text"
+ },
+ "coast.drop_year": {
+  "value": 2011,
+  "text": "2011",
+  "unit": "year",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "year of that fall"
+ },
+ "coast.s2_first": {
+  "value": 2017,
+  "text": "2017",
+  "unit": "year",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "first year with a Sentinel-2 figure"
+ },
+ "coast.switch_drop": {
+  "value": 11.330000000000005,
+  "text": "11",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "Landsat 2016 minus Sentinel-2 2017, whole coast: the false fall of a series that changes satellite"
+ },
  "canal.landsat": {
   "value": -0.55,
   "text": "−0.6",
@@ -131,6 +173,13 @@
   "unit": "km²",
   "source": "dubai-coastline/land_added.csv",
   "how": "zone creek-extension-and-canal, Sentinel-2, 2026"
+ },
+ "coast.zones": {
+  "value": 11,
+  "text": "eleven",
+  "unit": "zones",
+  "source": "dubai-coastline/zones.geojson",
+  "how": "zones in the file"
  },
  "zone.palm-jebel-ali.landsat": {
   "value": 17.47,
@@ -244,6 +293,20 @@
   "source": "dubai-coastline/land_added.csv",
   "how": "zone jumeirah-bay, Sentinel-2, 2026"
  },
+ "zone.naia-island.landsat": {
+  "value": 1.07,
+  "text": "1.1",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "zone naia-island, Landsat, 2026"
+ },
+ "zone.naia-island.s2": {
+  "value": 0.8,
+  "text": "0.8",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "zone naia-island, Sentinel-2, 2026"
+ },
  "zone.bluewaters.landsat": {
   "value": 0.51,
   "text": "0.5",
@@ -319,7 +382,7 @@
   "text": "7",
   "unit": "km²",
   "source": "dubai-islands/data/islands.csv",
-  "how": "palm-jumeirah, area_official_km2, second figure (Royal IHC, 700 hectares)"
+  "how": "palm-jumeirah, area_official_km2, second figure (Royal IHC, maker of the dredging ships, 700 hectares)"
  },
  "palm.s2": {
   "value": 7.79,
@@ -530,6 +593,27 @@
   "unit": "km²",
   "source": "dubai-coastline/land_added.csv",
   "how": "zone dubai-islands, Landsat, 2010"
+ },
+ "naia.landsat": {
+  "value": 1.07,
+  "text": "1.1",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "zone naia-island, Landsat, 2026"
+ },
+ "naia.s2": {
+  "value": 0.8,
+  "text": "0.8",
+  "unit": "km²",
+  "source": "dubai-coastline/land_added.csv",
+  "how": "zone naia-island, Sentinel-2, 2026"
+ },
+ "naia.first_seen": {
+  "value": 2026,
+  "text": "2026",
+  "unit": "year",
+  "source": "dubai-islands/data/islands.csv",
+  "how": "naia-island, first_year_seen"
  },
  "world.sensor_gap": {
   "value": 2.379999999999999,
