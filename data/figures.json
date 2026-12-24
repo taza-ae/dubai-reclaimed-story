@@ -644,18 +644,18 @@
   "how": "the same row, count_in_the_world"
  },
  "green.early": {
-  "value": 29.2,
+  "value": 29.246666666666666,
   "text": "29",
   "unit": "km²",
   "source": "dubai-from-space/data/green_by_year.csv",
-  "how": "green_km2_3yr_mean of 1988 (mean of 1987, 1988, 1989)"
+  "how": "mean green_km2 of 1987, 1988, 1989"
  },
  "green.late": {
-  "value": 162.5,
-  "text": "163",
+  "value": 162.48000000000002,
+  "text": "162",
   "unit": "km²",
   "source": "dubai-from-space/data/green_by_year.csv",
-  "how": "green_km2_3yr_mean of 2022 (mean of 2021, 2022, 2023)"
+  "how": "mean green_km2 of 2021, 2022, 2023"
  },
  "green.times": {
   "value": 5.555504900843402,

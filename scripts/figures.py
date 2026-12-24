@@ -177,9 +177,8 @@ def main():
     green = {int(r["year"]): r for r in rows(G)}
     mean = lambda ys, col="green_km2": sum(float(green[y][col]) for y in ys) / len(ys)
     early, late = (1987, 1988, 1989), (2021, 2022, 2023)
-    m3 = lambda y: float(green[y]["green_km2_3yr_mean"])
-    put("green.early", m3(1988), n(m3(1988), 0), G, "green_km2_3yr_mean of 1988 (mean of 1987, 1988, 1989)")
-    put("green.late", m3(2022), n(m3(2022), 0), G, "green_km2_3yr_mean of 2022 (mean of 2021, 2022, 2023)")
+    put("green.early", mean(early), n(mean(early), 0), G, "mean green_km2 of 1987, 1988, 1989")
+    put("green.late", mean(late), n(mean(late), 0), G, "mean green_km2 of 2021, 2022, 2023")
     put("green.times", mean(late) / mean(early), n(mean(late) / mean(early)), G,
         "mean green_km2 of 2021-2023 / mean green_km2 of 1987-1989", "times")
     put("green.share_early", mean(early, "green_share_of_land_pct"), n(mean(early, "green_share_of_land_pct")), G,

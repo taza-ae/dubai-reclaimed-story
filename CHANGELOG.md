@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Green area in 2021 to 2023 is 162 km² a year, not 163, on the chart of roofs and green. The mean of the three years is
+  162.48; the chart had rounded it twice. The growth, 5.6 times, is the same.
+
 ## 1.1.0
 
 - Royal IHC, which gives 7 km² for Palm Jumeirah, is a shipyard that made the dredging ships. The story and a chart
