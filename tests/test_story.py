@@ -59,8 +59,63 @@ class Figures(unittest.TestCase):
         self.assertTrue(f["coast.added_s2"] <= f["picture.added"] <= f["coast.added_landsat"])
         self.assertTrue(f["palm.official"] < f["palm.dredger"] < f["palm.s2"] < f["palm.landsat"] < f["palm.footprint"])
 
+    def test_what_the_texts_say_about_noise_holds_in_the_table(self):
+        import csv
+        with open(os.path.join(ROOT, "sources", "dubai-coastline", "land_added.csv"), encoding="utf-8") as f:
+            land = {(r["source"], int(r["year"])): float(r["land_added_km2"]) for r in csv.DictReader(f) if r["zone"] == "all"}
+        years = sorted(y for s, y in land if s == "Landsat")
+        falls = {b: land["Landsat", a] - land["Landsat", b] for a, b in zip(years, years[1:])}
+        fall = max(falls, key=falls.get)
+        both = [land["Landsat", y] - land["Sentinel-2", y] for s, y in land if s == "Sentinel-2"]
+        readme, method, llms = (re.sub(r"\s+", " ", read(p)) for p in ("README.md", "METHOD.md", "llms.txt"))
+        for text in (readme, method, llms):
+            self.assertIn(f"up to {round(falls[fall])} km²", text)
+            self.assertRegex(text, rf"\b{round(min(both))} (?:to|and) {round(max(both))} km²")
+        self.assertIn(f"to the next ({fall})", readme)
+        self.assertLess(max(abs(land["Landsat", y]) for y in years if y < 2002), 2)   # "within about 2 km² of its 1984 line"
+        self.assertGreater(land["Landsat", fall + 2], land["Landsat", fall - 1])      # "it came back later"
+
+    def test_the_newest_island(self):
+        f = json.loads(read("data", "figures.json"))
+        for text in (read("README.md"), read("llms.txt")):
+            self.assertIn(f"{f['naia.s2']['text']} km²", text)
+            self.assertIn(f"{f['naia.landsat']['text']} km²", text)
+
+    def test_the_shipyard_is_not_called_a_contractor(self):
+        pages = [read(p) for p in ("README.md", "METHOD.md", "llms.txt", "docs/index.html", "docs/method/index.html")]
+        charts = [read("docs", "charts", n) for n in os.listdir(os.path.join(DOCS, "charts")) if n.endswith(".svg")]
+        for text in pages + charts:
+            self.assertNotRegex(text, r"(?i)dredging contractor|by the builders")
+        self.assertTrue(all("Royal IHC" in t for t in pages))
+
+    def test_the_count_of_figures(self):
+        self.assertIn(f"works out {len(self.saved)} figures", read("METHOD.md"))
+        self.assertIn(f"whole coast and {self.saved['coast.zones']['text']} zones", read("SOURCES.md"))
+
 
 class Pages(unittest.TestCase):
+    def test_one_main_address_everywhere(self):
+        import build
+        home = build.home()
+        for page in ("index.html", "embed/index.html"):
+            self.assertIn(f'<link rel="canonical" href="{home}">', read("docs", page))
+        self.assertIn(f'<meta property="og:url" content="{home}">', read("docs", "index.html"))
+        self.assertIn(f'<link rel="canonical" href="{build.PAGES}method/">', read("docs", "method", "index.html"))
+        self.assertIn(f"[Read the story]({home})", read("README.md"))
+        self.assertIn(f"[The story]({home})", read("llms.txt"))
+
+    def test_chart_letters_can_be_read_on_a_phone(self):
+        shown = re.findall(r'src="(charts/[^"]+\.svg)" width="(\d+)"', read("docs", "index.html"))
+        self.assertEqual(len(shown), 3)
+        for name, width in shown:
+            smallest = min(float(s) for s in re.findall(r'font-size="([\d.]+)"', read("docs", name)))
+            self.assertGreaterEqual(smallest * 350 / int(width), 10, name)
+
+    def test_one_version(self):
+        version = re.search(r"^## (\S+)", read("CHANGELOG.md"), re.M)[1]
+        self.assertIn(f'version: "{version}"', read("CITATION.cff"))
+        self.assertEqual(json.loads(read(".zenodo.json"))["version"], version)
+
     def test_pages_are_the_templates_filled_from_the_figures(self):
         import build
         fig = json.loads(read("data", "figures.json"))
