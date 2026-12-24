@@ -140,7 +140,8 @@ async function film(b, base) {
 async function charts(b, base) {
   const d = path.join(DOCS, 'charts');
   for (const f of fs.readdirSync(d).filter(f => f.endsWith('.svg')).sort()) {
-    await b.open(base + 'charts/' + f, 1600, 1000, 1, "document.readyState === 'complete'");
+    const tall = f.endsWith('-tall.svg');
+    await b.open(base + 'charts/' + f, tall ? 800 : 1600, tall ? 900 : 1000, tall ? 2 : 1, "document.readyState === 'complete'");
     await b.run(PAINTED);
     await b.shot(path.join(d, f.replace(/\.svg$/, '.png')));
   }
