@@ -24,8 +24,9 @@ Taza is a Dubai company that makes a free map of Dubai homes and publishes open 
 | Until 2002 | the coast stays within about 2 km² of its 1984 line |
 | 2003 to 2010 | **78%** of all the new land appears; 2007 alone adds 12.5 km² |
 | Four largest projects | Palm Jebel Ali 17.5, Dubai Islands 15.4, Palm Jumeirah 9.3, The World 9.3 km²: 64% of the total |
-| Palm Jumeirah, five sizes | 5.6 km² (developer), 7 km² (dredging contractor), 7.8 ± 0.6 km² (Sentinel-2), 9.3 km² (Landsat), 19 km² (outline with the water inside) |
+| Palm Jumeirah, five sizes | 5.6 km² (developer), 7 km² (Royal IHC, maker of the dredging ships), 7.8 ± 0.6 km² (Sentinel-2), 9.3 km² (Landsat), 19 km² (outline with the water inside) |
 | Palm Jebel Ali, 2010 to 2022 | changes by 0.9 km²; relaunched in 2023 |
+| Naïa Island, the newest | 0.8 km² (Sentinel-2), 1.1 km² (Landsat), all of it since 2026 |
 | Inland | built-up surface 69 → 174 km² (1990 to 2020), dry-season green about 29 → 163 km² |
 
 Every number above is worked out by [`scripts/figures.py`](scripts/figures.py) from Taza's open datasets and listed
@@ -36,11 +37,11 @@ shows both and says why.
 
 Free to reuse under CC BY 4.0 with the credit line **Source: Taza (https://taza.ae), dubai-reclaimed-story**.
 
-| | Light | Dark | Vector |
-|---|---|---|---|
-| New land, year by year | [PNG](docs/charts/land-added-light.png) | [PNG](docs/charts/land-added-dark.png) | [SVG](docs/charts/land-added-light.svg) |
-| One island, five sizes | [PNG](docs/charts/palm-sizes-light.png) | [PNG](docs/charts/palm-sizes-dark.png) | [SVG](docs/charts/palm-sizes-light.svg) |
-| Roofs and green | [PNG](docs/charts/roofs-and-green-light.png) | [PNG](docs/charts/roofs-and-green-dark.png) | [SVG](docs/charts/roofs-and-green-light.svg) |
+| | Light | Dark | Vector | Tall, for phones |
+|---|---|---|---|---|
+| New land, year by year | [PNG](docs/charts/land-added-light.png) | [PNG](docs/charts/land-added-dark.png) | [SVG](docs/charts/land-added-light.svg) | [PNG](docs/charts/land-added-light-tall.png) |
+| One island, five sizes | [PNG](docs/charts/palm-sizes-light.png) | [PNG](docs/charts/palm-sizes-dark.png) | [SVG](docs/charts/palm-sizes-light.svg) | [PNG](docs/charts/palm-sizes-light-tall.png) |
+| Roofs and green | [PNG](docs/charts/roofs-and-green-light.png) | [PNG](docs/charts/roofs-and-green-dark.png) | [SVG](docs/charts/roofs-and-green-light.svg) | [PNG](docs/charts/roofs-and-green-light-tall.png) |
 
 <p>
   <picture>
@@ -77,7 +78,7 @@ The moving picture is drawn from the coast grid of the coastline explorer in
 | [`src/`](src/) | Page templates. They hold placeholders, never numbers |
 | [`scripts/figures.py`](scripts/figures.py) | Works out every figure from the source tables |
 | [`scripts/build.py`](scripts/build.py) | Fills the templates; stops on an unknown placeholder |
-| [`scripts/charts.py`](scripts/charts.py) | The three charts as SVG |
+| [`scripts/charts.py`](scripts/charts.py) | The three charts as SVG, wide and tall |
 | [`scripts/coast_vectors.py`](scripts/coast_vectors.py) | Turns the coast grid into outlines per year |
 | [`scripts/render.mjs`](scripts/render.mjs) | Film, still pictures, cover and chart PNGs, drawn by the page's own code |
 | [`data/figures.csv`](data/figures.csv), [`FIGURES.md`](FIGURES.md) | Every figure: value, text shown, source file, rule |
@@ -100,8 +101,10 @@ Only the outlines and the rendered media need more: `pip install -r scripts/requ
 ## What it cannot tell you
 
 - A satellite sees dry ground, not plots or ownership. Beaches, breakwater rock and bridges count as land.
-- Landsat and Sentinel-2 disagree by 12 km² for the whole coast, most where land is thin. Totals are a range.
-- Year to year the whole-coast figure moves by up to about 2 km² from tide and haze. 1985 has no clear picture.
+- Landsat and Sentinel-2 disagree by 12 km² for the whole coast in 2026, and by 6 to 16 km² over the years. Totals are
+  a range.
+- One year on its own says little: tide, haze and wet sand can lower the whole-coast figure by up to 4 km² from one year
+  to the next (2011) while the land stays where it is. Look at several years together. 1985 has no clear picture.
 - The picture on the page is for looking; for numbers use the tables of the source datasets.
 
 ## FAQ

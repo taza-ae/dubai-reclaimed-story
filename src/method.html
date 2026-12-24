@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Method: how the coast Dubai built was measured | Taza</title>
 <meta name="description" content="Where every figure of the story comes from, how the shoreline is traced from Landsat and Sentinel-2 pictures, why official and satellite sizes differ, and what the method cannot tell you.">
-<link rel="canonical" href="{{site.canonical}}method/">
+<link rel="canonical" href="{{site.pages}}method/">
 <meta name="theme-color" content="#061826">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../story.css">
@@ -31,7 +31,7 @@
     <div class="tablewrap"><table>
       <thead><tr><th>What</th><th>File</th><th>Made from</th></tr></thead>
       <tbody>
-        <tr><td>New land per year, whole coast and ten zones</td><td><a href="https://github.com/taza-ae/dubai-coastline/blob/main/land_added.csv">dubai-coastline/land_added.csv</a></td><td>Landsat 5, 7, 8, 9 ({{coast.first_year}}–{{coast.last_year}}) and Sentinel-2 (2017–{{coast.last_year}})</td></tr>
+        <tr><td>New land per year, whole coast and {{coast.zones}} zones</td><td><a href="https://github.com/taza-ae/dubai-coastline/blob/main/land_added.csv">dubai-coastline/land_added.csv</a></td><td>Landsat 5, 7, 8, 9 ({{coast.first_year}}–{{coast.last_year}}) and Sentinel-2 (2017–{{coast.last_year}})</td></tr>
         <tr><td>How many satellite pictures were read</td><td><a href="https://github.com/taza-ae/dubai-coastline/blob/main/scenes.csv">dubai-coastline/scenes.csv</a></td><td>{{scenes.all}} listed, {{scenes.used}} used</td></tr>
         <tr><td>Each island: first year seen, sizes, stated size</td><td><a href="https://github.com/taza-ae/dubai-islands/blob/main/data/islands.csv">dubai-islands/data/islands.csv</a></td><td>The same masks, plus published figures with their sources</td></tr>
         <tr><td>How many pieces of land there are</td><td><a href="https://github.com/taza-ae/dubai-islands/blob/main/data/counts.csv">dubai-islands/data/counts.csv</a></td><td>Sentinel-2, {{coast.last_year}}</td></tr>
@@ -47,20 +47,20 @@
     <p>The full recipe, with thresholds and checks, is in the <a href="https://github.com/taza-ae/dubai-coastline/blob/main/METHOD.md">method of dubai-coastline</a>.</p>
 
     <h2 id="two">3. Two satellites, two answers</h2>
-    <p>Landsat has 30&nbsp;m pixels and one steady series since {{coast.first_year}}. Sentinel-2 has 10&nbsp;m pixels and starts in 2017. A pixel that is half sand and half water often counts as land, and a coarse pixel has more of those, so Landsat reads more: {{coast.added_landsat}}&nbsp;km² for the whole coast in {{coast.last_year}} against {{coast.added_s2}}&nbsp;km² on Sentinel-2. The gap of {{coast.sensor_gap}}&nbsp;km² is largest where land is thin: The World reads {{world.landsat}}&nbsp;km² on Landsat and {{world.s2}}&nbsp;km² on Sentinel-2.</p>
-    <p>The story therefore gives a range for totals, uses Landsat for anything that compares years, and uses Sentinel-2 where the present size matters. Before 2002 the whole-coast figure moves between {{coast.quiet_low}} and {{coast.quiet_high}}&nbsp;km² with no building at all. Read that as the noise of the method: changes smaller than about {{coast.quiet_span}}&nbsp;km² for the whole coast mean nothing.</p>
+    <p>Landsat has 30&nbsp;m pixels and one steady series since {{coast.first_year}}. Sentinel-2 has 10&nbsp;m pixels and starts in 2017. A pixel that is half sand and half water often counts as land, and a coarse pixel has more of those, so Landsat reads more: {{coast.added_landsat}}&nbsp;km² for the whole coast in {{coast.last_year}} against {{coast.added_s2}}&nbsp;km² on Sentinel-2. That gap of {{coast.sensor_gap}}&nbsp;km² is not constant: it has been between {{coast.sensor_gap_low}} and {{coast.sensor_gap_high}}&nbsp;km² since {{coast.s2_first}}. Its largest single part is where land is thin: The World reads {{world.landsat}}&nbsp;km² on Landsat and {{world.s2}}&nbsp;km² on Sentinel-2.</p>
+    <p>The story therefore gives a range for totals, uses Landsat for anything that compares years, and uses Sentinel-2 where the present size matters. Before 2002 the whole-coast figure moves between {{coast.quiet_low}} and {{coast.quiet_high}}&nbsp;km² with almost nothing being built in the sea. Read that as the noise of the method in quiet years. Once there are long new beaches and wet sand to misread, the noise grows: from one year to the next the Landsat figure has fallen by up to {{coast.drop_max}}&nbsp;km² (in {{coast.drop_year}}), and it came back later. A single yearly step is weak evidence; the trend over several years is not.</p>
 
     <h2 id="official">4. Official sizes and satellite sizes</h2>
-    <p>Where a developer or a contractor has published a size, the story shows it beside the satellite one. They rarely match, and neither is wrong:</p>
+    <p>Where a developer or another company has published a size, the story shows it beside the satellite one. They rarely match, and neither is wrong:</p>
     <ul>
-      <li><b>Palm Jumeirah.</b> {{palm.official}}&nbsp;km² as stated by the developer ({{palm.official_ha}} hectares of land); {{palm.dredger}}&nbsp;km² as stated by the dredging contractor; {{palm.s2}}&nbsp;±&nbsp;{{palm.s2_error}}&nbsp;km² of dry ground on Sentinel-2; {{palm.landsat}}&nbsp;km² on Landsat; {{palm.footprint}}&nbsp;km² if a line is drawn around the whole shape with the water inside. A satellite counts beaches, the rock of the breakwater and the bridge; the developer's figure is described as land area, and the contractor's as new land reclaimed.</li>
+      <li><b>Palm Jumeirah.</b> {{palm.official}}&nbsp;km² as stated by the developer ({{palm.official_ha}} hectares of land); {{palm.dredger}}&nbsp;km² as stated by Royal IHC, the Dutch shipyard whose dredging ships worked on the island; {{palm.s2}}&nbsp;±&nbsp;{{palm.s2_error}}&nbsp;km² of dry ground on Sentinel-2; {{palm.landsat}}&nbsp;km² on Landsat; {{palm.footprint}}&nbsp;km² if a line is drawn around the whole shape with the water inside. A satellite counts beaches, the rock of the breakwater and the bridge; the developer's figure is described as land area, and the shipyard's as new land reclaimed.</li>
       <li><b>Palm Jebel Ali.</b> {{pja.official}}&nbsp;km² stated at the {{pja.relaunched}} relaunch; {{pja.s2}} to {{pja.landsat}}&nbsp;km² seen from space, which includes sand that is being moved.</li>
       <li><b>Dubai Islands.</b> {{dubai_islands.official}}&nbsp;km² stated; {{dubai_islands.s2}} to {{dubai_islands.landsat}}&nbsp;km² seen. The stated figure is for the finished plan, and part of that plan is not yet above water.</li>
     </ul>
     <p>Every stated figure is quoted with its source in <a href="https://github.com/taza-ae/dubai-islands/blob/main/data/sources.csv">dubai-islands/data/sources.csv</a>.</p>
 
     <h2 id="picture">5. How the moving picture is made</h2>
-    <p>The public shoreline files switch from Landsat to Sentinel-2 in 2017. Drawn one after another they would show the coast shrinking by {{coast.sensor_gap}}&nbsp;km² that year, which never happened. So the picture uses one consistent record instead: the grid published with the coastline explorer in <a href="https://github.com/taza-ae/taza-demos">taza-demos</a>, in which each 10&nbsp;m cell stores what it was in {{coast.first_year}} and the years it changed. It follows the Landsat series for the timing and the Sentinel-2 picture of {{coast.last_year}} for the final shape.</p>
+    <p>The public shoreline files switch from Landsat to Sentinel-2 in 2017. Drawn one after another they would show the coast shrinking by {{coast.switch_drop}}&nbsp;km² that year, which never happened. So the picture uses one consistent record instead: the grid published with the coastline explorer in <a href="https://github.com/taza-ae/taza-demos">taza-demos</a>, in which each 10&nbsp;m cell stores what it was in {{coast.first_year}} and the years it changed. It follows the Landsat series for the timing and the Sentinel-2 picture of {{coast.last_year}} for the final shape.</p>
     <p><code>scripts/coast_vectors.py</code> turns that grid into outlines: one for the land of {{coast.first_year}}, then one set of patches for each year's gains and losses, simplified to 7&nbsp;m. The page paints them in order. The colour of a patch in the "tree rings" view is the year it first stayed dry.</p>
     <p>The picture is for looking, not for measuring: its own land total in {{coast.last_year}} comes to {{picture.added}}&nbsp;km², between the two satellites. All figures in the text come from the tables.</p>
 

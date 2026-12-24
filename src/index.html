@@ -93,7 +93,7 @@
   <article class="step scrub" data-step="rings">
     <div class="card">
       <h2>Read it like tree rings</h2>
-      <p>After 2010 the coast keeps growing, but slowly. Colour each piece of new land by the year it first stayed dry: <span class="sw" style="--c:#3a86c8"></span>blue for the early 2000s, <span class="sw" style="--c:#f3e9bd"></span>cream around 2010, <span class="sw" style="--c:#f2603c"></span>orange for the newest.</p>
+      <p>After 2010 the coast keeps growing, but slowly. Colour each piece of new land by the year it first stayed dry: <span class="sw" style="--c:#3a86c8"></span>blue for the early 2000s, <span class="sw" style="--c:#f3e9bd"></span>cream around 2010, <span class="sw" style="--c:#f2603c"></span>orange for the newest. The latest is Naïa Island, off Jumeirah: open sea until {{naia.first_seen}}, now {{naia.s2}} to {{naia.landsat}}&nbsp;km² of dry land.</p>
     </div>
   </article>
 
@@ -125,7 +125,7 @@
       <h2>How big is it? Five honest answers</h2>
       <ul class="bars" aria-label="Five figures for the size of Palm Jumeirah">
         <li style="--w:{{pct:palm.official/palm.footprint}}%"><b>{{palm.official}} km²</b><span>Land area as the developer states it ({{palm.official_ha}} hectares)</span></li>
-        <li style="--w:{{pct:palm.dredger/palm.footprint}}%"><b>{{palm.dredger}} km²</b><span>New land reclaimed, as the dredging contractor states it</span></li>
+        <li style="--w:{{pct:palm.dredger/palm.footprint}}%"><b>{{palm.dredger}} km²</b><span>New land reclaimed, as Royal IHC states it, the maker of the dredging ships</span></li>
         <li class="ours" style="--w:{{pct:palm.s2/palm.footprint}}%"><b>{{palm.s2}} ± {{palm.s2_error}} km²</b><span>Dry ground seen by Sentinel-2, 10&nbsp;m pixels: with the beaches, the rock of the crescent and the bridge</span></li>
         <li class="ours" style="--w:{{pct:palm.landsat/palm.footprint}}%"><b>{{palm.landsat}} km²</b><span>The same on Landsat, 30&nbsp;m pixels: a pixel that is half sand, half water often counts as land</span></li>
         <li style="--w:100%"><b>{{palm.footprint}} km²</b><span>A line drawn around all of it, the water inside the crescent included</span></li>
@@ -204,16 +204,16 @@
 
     <div class="grid3">
       <figure class="chart">
-        <a href="charts/land-added-dark.png"><img loading="lazy" src="charts/land-added-dark.svg" width="1600" height="1000" alt="Chart: land added to the Dubai coast every year from {{coast.first_year}} to {{coast.last_year}}, as seen by two satellites. Flat until 2002, a steep rise to 2010, then slow growth to {{coast.added_landsat}} km² on Landsat and {{coast.added_s2}} km² on Sentinel-2."></a>
-        <figcaption><b>Land added, year by year</b><span><a href="charts/land-added-light.png" download>PNG light</a> · <a href="charts/land-added-dark.png" download>PNG dark</a> · <a href="charts/land-added-light.svg" download>SVG</a></span></figcaption>
+        <a href="charts/land-added-dark.png"><img loading="lazy" src="charts/land-added-dark-tall.svg" width="800" height="900" alt="Chart: land added to the Dubai coast every year from {{coast.first_year}} to {{coast.last_year}}, as seen by two satellites. Flat until 2002, a steep rise to 2010, then slow growth to {{coast.added_landsat}} km² on Landsat and {{coast.added_s2}} km² on Sentinel-2."></a>
+        <figcaption><b>Land added, year by year</b><span><a href="charts/land-added-light.png" download>PNG light</a> · <a href="charts/land-added-dark.png" download>PNG dark</a> · <a href="charts/land-added-light.svg" download>SVG</a> · <a href="charts/land-added-light-tall.png" download>For phones</a></span></figcaption>
       </figure>
       <figure class="chart">
-        <a href="charts/palm-sizes-dark.png"><img loading="lazy" src="charts/palm-sizes-dark.svg" width="1600" height="1000" alt="Chart: five figures for the size of Palm Jumeirah, from {{palm.official}} km² stated by the developer to {{palm.footprint}} km² with the water inside the crescent."></a>
-        <figcaption><b>One island, five sizes</b><span><a href="charts/palm-sizes-light.png" download>PNG light</a> · <a href="charts/palm-sizes-dark.png" download>PNG dark</a> · <a href="charts/palm-sizes-light.svg" download>SVG</a></span></figcaption>
+        <a href="charts/palm-sizes-dark.png"><img loading="lazy" src="charts/palm-sizes-dark-tall.svg" width="800" height="900" alt="Chart: five figures for the size of Palm Jumeirah, from {{palm.official}} km² stated by the developer to {{palm.footprint}} km² with the water inside the crescent."></a>
+        <figcaption><b>One island, five sizes</b><span><a href="charts/palm-sizes-light.png" download>PNG light</a> · <a href="charts/palm-sizes-dark.png" download>PNG dark</a> · <a href="charts/palm-sizes-light.svg" download>SVG</a> · <a href="charts/palm-sizes-light-tall.png" download>For phones</a></span></figcaption>
       </figure>
       <figure class="chart">
-        <a href="charts/roofs-and-green-dark.png"><img loading="lazy" src="charts/roofs-and-green-dark.svg" width="1600" height="1000" alt="Chart: ground under buildings in Dubai from 1990 to 2020 and dry-season green area from 1984 to {{coast.last_year}}."></a>
-        <figcaption><b>Roofs and green</b><span><a href="charts/roofs-and-green-light.png" download>PNG light</a> · <a href="charts/roofs-and-green-dark.png" download>PNG dark</a> · <a href="charts/roofs-and-green-light.svg" download>SVG</a></span></figcaption>
+        <a href="charts/roofs-and-green-dark.png"><img loading="lazy" src="charts/roofs-and-green-dark-tall.svg" width="800" height="900" alt="Chart: ground under buildings in Dubai from 1990 to 2020 and dry-season green area from 1984 to {{coast.last_year}}."></a>
+        <figcaption><b>Roofs and green</b><span><a href="charts/roofs-and-green-light.png" download>PNG light</a> · <a href="charts/roofs-and-green-dark.png" download>PNG dark</a> · <a href="charts/roofs-and-green-light.svg" download>SVG</a> · <a href="charts/roofs-and-green-light-tall.png" download>For phones</a></span></figcaption>
       </figure>
     </div>
 
@@ -250,11 +250,18 @@
     <h3>What this cannot tell you</h3>
     <ul class="limits">
       <li>A satellite sees dry ground, not ownership or plots. Beaches, breakwater rock and bridges count as land here.</li>
-      <li>Two satellites, two answers. Landsat (30&nbsp;m) is one steady series since {{coast.first_year}}; Sentinel-2 (10&nbsp;m, from 2017) is sharper and reads {{coast.sensor_gap}}&nbsp;km² less for the whole coast.</li>
-      <li>Year to year the whole-coast figure moves by up to {{coast.quiet_span}}&nbsp;km² with tide and haze alone. 1985 has no clear picture.</li>
+      <li>Two satellites, two answers. Landsat (30&nbsp;m) is one steady series since {{coast.first_year}}; Sentinel-2 (10&nbsp;m, from 2017) is sharper and reads less for the whole coast: {{coast.sensor_gap}}&nbsp;km² less in {{coast.last_year}}, {{coast.sensor_gap_low}} to {{coast.sensor_gap_high}} over the years.</li>
+      <li>One year on its own says little. Tide, haze and wet sand can lower the whole-coast figure by up to {{coast.drop_max}}&nbsp;km² from one year to the next ({{coast.drop_year}}) while the land stays where it is. Look at several years together. 1985 has no clear picture.</li>
       <li>The map on this page is for looking. For numbers use the tables.</li>
     </ul>
     <p><a class="btn" href="method/">Read the method</a> <a class="btn ghost" href="https://github.com/taza-ae/dubai-reclaimed-story/blob/main/FIGURES.md">Every figure and its source</a></p>
+
+    <h3>Short answers</h3>
+    <details><summary>How much land has Dubai reclaimed?</summary><p>Between {{coast.added_s2}} and {{coast.added_landsat}}&nbsp;km² of dry ground now lies seaward of the {{coast.first_year}} shoreline, depending on the satellite. Land that is planned or still under water is not in that figure.</p></details>
+    <details><summary>How big is Palm Jumeirah?</summary><p>It depends on what is counted: {{palm.official}}&nbsp;km² of land as the developer states it, {{palm.s2}}&nbsp;km² of dry ground on Sentinel-2 with beaches and breakwater, {{palm.footprint}}&nbsp;km² for the whole outline with the water inside.</p></details>
+    <details><summary>When was most of it built?</summary><p>Between 2003 and 2010: {{coast.share_2003_2010}}% of today's new land. Half of it was in place by {{coast.half_year}}.</p></details>
+    <details><summary>Is Palm Jebel Ali bigger than Palm Jumeirah?</summary><p>About twice: {{pja.s2}} against {{palm.coast_s2}}&nbsp;km² on Sentinel-2. Its area barely changed from 2010 to 2022 ({{pja.change_2010_2022}}&nbsp;km²).</p></details>
+    <details><summary>Why do official figures differ from yours?</summary><p>Official figures are land area or the size of a finished plan. A satellite counts everything dry today, beaches and breakwaters included, and the size of its pixel matters too.</p></details>
 
     <h3>How to credit</h3>
     <pre id="credit">Source: Taza (https://taza.ae), dubai-reclaimed-story. CC BY 4.0. Contains Landsat data (USGS) and modified Copernicus Sentinel data.</pre>
@@ -275,7 +282,8 @@
     <h2>People live on these islands now</h2>
     <p class="lead">Taza is a free map of Dubai homes: what flats and villas sell and rent for, building by building, from the official registers.</p>
     <p><a class="btn big" href="https://taza.ae/">Open the map of Dubai homes</a></p>
-    <p class="links"><a href="https://taza.ae/dubai/palm-jumeirah/">Palm Jumeirah</a> · <a href="https://taza.ae/dubai/palm-jebel-ali/">Palm Jebel Ali</a> · <a href="https://taza.ae/open-data/">All open data by Taza</a></p>
+    <p class="links"><a href="https://taza.ae/dubai/palm-jumeirah/">Palm Jumeirah</a> · <a href="https://taza.ae/dubai/palm-jebel-ali/">Palm Jebel Ali</a> · <a href="https://taza.ae/dubai/dubai-islands/">Dubai Islands</a> · <a href="https://taza.ae/dubai/bluewaters-island/">Bluewaters Island</a> · <a href="https://taza.ae/dubai/dubai-harbour/">Dubai Harbour</a> · <a href="https://taza.ae/dubai/la-mer/">La Mer</a> · <a href="https://taza.ae/dubai/dubai-maritime-city/">Dubai Maritime City</a></p>
+    <p class="links"><a href="https://taza.ae/open-data/">All open data by Taza</a></p>
   </div>
 </section>
 </main>

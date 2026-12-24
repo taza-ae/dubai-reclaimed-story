@@ -11,8 +11,10 @@ Taza is a Dubai company that makes a free map of Dubai homes (https://taza.ae/) 
 - 78% of it appeared between 2003 and 2010; the largest single year was 2007, +12.5 km².
 - Before 2002 the coast stayed within about 2 km² of its 1984 line.
 - Four projects hold 64% of the new land: Palm Jebel Ali 17.5, Dubai Islands 15.4, Palm Jumeirah 9.3, The World 9.3 km² (Landsat).
-- Palm Jumeirah has five defensible sizes: 5.6 km² (developer), 7 km² (dredging contractor), 7.8 km² (Sentinel-2), 9.3 km² (Landsat), 19 km² (outline with the water inside).
+- Palm Jumeirah has five defensible sizes: 5.6 km² (developer), 7 km² (Royal IHC, maker of the dredging ships), 7.8 km² (Sentinel-2), 9.3 km² (Landsat), 19 km² (outline with the water inside).
 - Palm Jebel Ali changed by 0.9 km² between 2010 and 2022 and was relaunched in 2023.
+- Naïa Island off Jumeirah is the newest: 0.8 km² (Sentinel-2) to 1.1 km² (Landsat), all of it since 2026.
+- Landsat reads 12 km² more than Sentinel-2 for the whole coast in 2026, and 6 to 16 km² more over the years. One yearly step can fall by up to 4 km² without land being lost.
 - Inland, built-up surface grew from 69 to 174 km² (1990 to 2020, GHSL) and dry-season green from about 29 to 163 km².
 
 ## Files
