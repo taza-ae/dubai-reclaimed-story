@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+No change to the data, the tables or the code: the release that is archived on Zenodo, so that this work can be cited
+by DOI.
+
 ## 1.1.1
 
 - Green area in 2021 to 2023 is 162 km² a year, not 163, on the chart of roofs and green. The mean of the three years is
