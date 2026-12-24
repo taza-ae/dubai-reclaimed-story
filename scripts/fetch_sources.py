@@ -15,7 +15,7 @@ LOCK = os.path.join(SRC, "LOCK.json")
 
 # repository -> (commit, files)
 PINS = {
-    "dubai-coastline": ("2fcc3593ee03db22c18b268de5df7ec730b8e9f2", [
+    "dubai-coastline": ("5578335789d7fac5c50f1c89496001177ff5771d", [
         "land_added.csv", "zones.geojson", "scenes.csv",
         "coastline/1984.geojson", "coastline/2026.geojson",
     ]),

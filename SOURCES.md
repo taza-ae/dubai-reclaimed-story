@@ -5,7 +5,7 @@ and checks every file by its SHA-256 before use (`sources/LOCK.json`, `python3 s
 
 | Repository | Commit | What the story takes | Licence |
 |---|---|---|---|
-| [dubai-coastline](https://github.com/taza-ae/dubai-coastline) | `2fcc3593ee` | New land per year for the whole coast and ten zones (`land_added.csv`), the list of satellite pictures (`scenes.csv`), zone boxes, two shorelines | CC BY 4.0 |
+| [dubai-coastline](https://github.com/taza-ae/dubai-coastline) | `5578335789` | New land per year for the whole coast and eleven zones (`land_added.csv`), the list of satellite pictures (`scenes.csv`), zone boxes, two shorelines | CC BY 4.0 |
 | [dubai-islands](https://github.com/taza-ae/dubai-islands) | `81e9e6ef8b` | Each island's first year, sizes by two satellites, stated size and its source (`data/islands.csv`), piece counts, rise by year | CC BY 4.0 |
 | [dubai-from-space](https://github.com/taza-ae/dubai-from-space) | `b7e9a53c02` | Green area per dry season, built-up surface per epoch, threshold test, six true-colour pictures and two green overlays | CC BY 4.0 |
 | [taza-demos](https://github.com/taza-ae/taza-demos) | `7317677fff` | The coast grid of the coastline explorer (`demos/coastline/data/coast.bin`, `coast.json`), used only to draw the picture | CC BY 4.0 |
@@ -26,11 +26,11 @@ No register data, no personal data, no figures about homes, prices or rents are 
 
 | File | Commit | Bytes | SHA-256 |
 |---|---|---:|---|
-| `dubai-coastline/coastline/1984.geojson` | `2fcc3593ee` | 51,824 | `bdf5296d11cbc0b4…` |
-| `dubai-coastline/coastline/2026.geojson` | `2fcc3593ee` | 898,949 | `a9e93a1259989c01…` |
-| `dubai-coastline/land_added.csv` | `2fcc3593ee` | 24,180 | `f34af48167b74d7f…` |
-| `dubai-coastline/scenes.csv` | `2fcc3593ee` | 95,548 | `ce88c917e63b26a1…` |
-| `dubai-coastline/zones.geojson` | `2fcc3593ee` | 6,176 | `442ea9adc017948c…` |
+| `dubai-coastline/coastline/1984.geojson` | `5578335789` | 51,824 | `bdf5296d11cbc0b4…` |
+| `dubai-coastline/coastline/2026.geojson` | `5578335789` | 898,949 | `a9e93a1259989c01…` |
+| `dubai-coastline/land_added.csv` | `5578335789` | 26,186 | `e1235831c69eb60c…` |
+| `dubai-coastline/scenes.csv` | `5578335789` | 95,548 | `861c3ce60438a157…` |
+| `dubai-coastline/zones.geojson` | `5578335789` | 6,792 | `e0aeec5c5f3caf74…` |
 | `dubai-from-space/data/built_by_epoch.csv` | `b7e9a53c02` | 699 | `86b56e347094214c…` |
 | `dubai-from-space/data/green_by_year.csv` | `b7e9a53c02` | 3,538 | `a7694d354e7b738c…` |
 | `dubai-from-space/data/threshold_sensitivity.csv` | `b7e9a53c02` | 1,884 | `d2227713ce4b1252…` |

@@ -1,28 +1,28 @@
 {
  "dubai-coastline/coastline/1984.geojson": {
   "bytes": 51824,
-  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "commit": "5578335789d7fac5c50f1c89496001177ff5771d",
   "sha256": "bdf5296d11cbc0b4d7108043219ffbfcc5c154f2b76c0a30aa1e1ede7549eb43"
  },
  "dubai-coastline/coastline/2026.geojson": {
   "bytes": 898949,
-  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
+  "commit": "5578335789d7fac5c50f1c89496001177ff5771d",
   "sha256": "a9e93a1259989c01e10c0ca7959b7f84c04f2f365fa973d56f56ffa3246b8427"
  },
  "dubai-coastline/land_added.csv": {
-  "bytes": 24180,
-  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
-  "sha256": "f34af48167b74d7f96e00e3443c1cec5cd8aa84c6d56960e972df2f532cf0d77"
+  "bytes": 26186,
+  "commit": "5578335789d7fac5c50f1c89496001177ff5771d",
+  "sha256": "e1235831c69eb60c2df31eca6bdf09afc9471a198e5eb3db3388e735946dbc0e"
  },
  "dubai-coastline/scenes.csv": {
   "bytes": 95548,
-  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
-  "sha256": "ce88c917e63b26a1ab28aa2590d7fd6bf1f2b6e9399a3c72c254ba107cd41093"
+  "commit": "5578335789d7fac5c50f1c89496001177ff5771d",
+  "sha256": "861c3ce60438a1579fff93ed0597c22eb6b2e1b12fc94619029f0ef736c3acdf"
  },
  "dubai-coastline/zones.geojson": {
-  "bytes": 6176,
-  "commit": "2fcc3593ee03db22c18b268de5df7ec730b8e9f2",
-  "sha256": "442ea9adc017948c1d837858b01a9119bf22883f0360c79f27f3ddbc03e64ed3"
+  "bytes": 6792,
+  "commit": "5578335789d7fac5c50f1c89496001177ff5771d",
+  "sha256": "e0aeec5c5f3caf74fb8f1edc533c5b73afbe58849eeb78719c1af71723be3fc1"
  },
  "dubai-from-space/data/built_by_epoch.csv": {
   "bytes": 699,
