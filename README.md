@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.png" alt="The coast Dubai built, by Taza: an illustrated octopus looks through a spyglass across a dark sea at the real outline of Dubai's coast, with the palms, The World and Dubai Islands coloured by the year they appeared." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme-cover"><img src="img/cover.png" alt="The coast Dubai built, by Taza: an illustrated octopus looks through a spyglass across a dark sea at the real outline of Dubai's coast, with the palms, The World and Dubai Islands coloured by the year they appeared." width="100%"></a>
 </p>
 
 # The coast Dubai built
@@ -11,7 +11,7 @@ one long beach. By 2026 the city had added between 68 and 80 km² of land to it.
 in between, sets official sizes beside satellite ones, and gives journalists charts, a film and an embed to reuse.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-**[Open the map of Dubai homes](https://taza.ae/)** · [Read the story](https://taza.ae/research/how-dubai-built-its-coast/) ·
+**[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme)** · [Read the story](https://taza.ae/research/how-dubai-built-its-coast/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme) ·
 [Method](https://taza-ae.github.io/dubai-reclaimed-story/method/) · [Every figure and its source](FIGURES.md)
 
 <p align="center">
@@ -167,4 +167,4 @@ Details: [LICENSE.md](LICENSE.md), [SOURCES.md](SOURCES.md), [NOTICE](NOTICE).
   from satellite data
 - [Dubai night lights](https://github.com/taza-ae/dubai-night-lights): how bright the city is at night, year by
   year since 1992, from two satellite records
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme), also on [GitHub](https://github.com/taza-ae)

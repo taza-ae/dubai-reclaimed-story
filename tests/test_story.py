@@ -101,7 +101,7 @@ class Pages(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{home}">', read("docs", page))
         self.assertIn(f'<meta property="og:url" content="{home}">', read("docs", "index.html"))
         self.assertIn(f'<link rel="canonical" href="{build.PAGES}method/">', read("docs", "method", "index.html"))
-        self.assertIn(f"[Read the story]({home})", read("README.md"))
+        self.assertIn(f"[Read the story]({home}{build.README_TAGS})", read("README.md"))
         self.assertIn(f"[The story]({home})", read("llms.txt"))
 
     def test_chart_letters_can_be_read_on_a_phone(self):

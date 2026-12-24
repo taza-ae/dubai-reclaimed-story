@@ -22,6 +22,7 @@ PAGES = "https://taza-ae.github.io/dubai-reclaimed-story/"
 # The main address of the story: the one search engines should file and the README leads to. It is kept in src/home.txt.
 # --home writes a new one, after checking that the page answers. The method page stays at PAGES: it exists only there.
 HOME = os.path.join(ROOT, "src", "home.txt")
+README_TAGS = "?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme"
 LOOP_SECONDS = 7
 PAGE_FILES = {"index.html": "index.html", "method.html": "method/index.html", "embed.html": "embed/index.html",
               "film.html": "film.html", "card.html": "card.html"}
@@ -63,7 +64,7 @@ def move(url):
         sys.exit(f"{url} does not answer ({err}); nothing changed")
     old = home()
     new = {HOME: url + "\n"}
-    for name, link in (("README.md", "[Read the story]({})"), ("llms.txt", "[The story]({})")):
+    for name, link in (("README.md", "[Read the story]({}" + README_TAGS + ")"), ("llms.txt", "[The story]({})")):
         path = os.path.join(ROOT, name)
         with open(path, encoding="utf-8") as f:
             text = f.read()
