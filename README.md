@@ -151,7 +151,12 @@ Details: [LICENSE.md](LICENSE.md), [SOURCES.md](SOURCES.md), [NOTICE](NOTICE).
 
 ## More open data from Taza
 
-- [dubai-coastline](https://github.com/taza-ae/dubai-coastline): Dubai's shoreline every year since 1984.
-- [dubai-islands](https://github.com/taza-ae/dubai-islands): every reclaimed island and shore of Dubai, measured.
-- [dubai-from-space](https://github.com/taza-ae/dubai-from-space): green and built-up Dubai, year by year.
-- [All open data by Taza](https://taza.ae/open-data/)
+- [Dubai's coastline](https://github.com/taza-ae/dubai-coastline): the shoreline year by year since 1984 and the
+  land each island added
+- [Dubai's islands](https://github.com/taza-ae/dubai-islands): man-made islands and reclaimed shores: dates, area
+  and outlines measured from satellite pictures
+- [Dubai from space](https://github.com/taza-ae/dubai-from-space): green and built-up area of the city by year,
+  from satellite data
+- [Dubai night lights](https://github.com/taza-ae/dubai-night-lights): how bright the city is at night, year by
+  year since 1992, from two satellite records
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
