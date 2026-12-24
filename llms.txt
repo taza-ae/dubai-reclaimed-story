@@ -15,11 +15,11 @@ Taza is a Dubai company that makes a free map of Dubai homes (https://taza.ae/) 
 - Palm Jebel Ali changed by 0.9 km² between 2010 and 2022 and was relaunched in 2023.
 - Naïa Island off Jumeirah is the newest: 0.8 km² (Sentinel-2) to 1.1 km² (Landsat), all of it since 2026.
 - Landsat reads 12 km² more than Sentinel-2 for the whole coast in 2026, and 6 to 16 km² more over the years. One yearly step can fall by up to 4 km² without land being lost.
-- Inland, built-up surface grew from 69 to 174 km² (1990 to 2020, GHSL) and dry-season green from about 29 to 163 km².
+- Inland, built-up surface grew from 69 to 174 km² (1990 to 2020, GHSL) and dry-season green from about 29 to 162 km².
 
 ## Files
 
-- [The story](https://taza-ae.github.io/dubai-reclaimed-story/): the page
+- [The story](https://taza.ae/research/how-dubai-built-its-coast/): the page
 - [Method](https://taza-ae.github.io/dubai-reclaimed-story/method/): how it was measured and what it cannot tell
 - [FIGURES.md](FIGURES.md): every figure, its value, source file and rule
 - [SOURCES.md](SOURCES.md): sources, commits, licences

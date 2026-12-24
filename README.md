@@ -11,7 +11,7 @@ one long beach. By 2026 the city had added between 68 and 80 km² of land to it.
 in between, sets official sizes beside satellite ones, and gives journalists charts, a film and an embed to reuse.
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-**[Open the map of Dubai homes](https://taza.ae/)** · [Read the story](https://taza-ae.github.io/dubai-reclaimed-story/) ·
+**[Open the map of Dubai homes](https://taza.ae/)** · [Read the story](https://taza.ae/research/how-dubai-built-its-coast/) ·
 [Method](https://taza-ae.github.io/dubai-reclaimed-story/method/) · [Every figure and its source](FIGURES.md)
 
 <p align="center">
@@ -31,7 +31,7 @@ Taza is a Dubai company that makes a free map of Dubai homes and publishes open 
 | Palm Jumeirah, five sizes | 5.6 km² (developer), 7 km² (Royal IHC, maker of the dredging ships), 7.8 ± 0.6 km² (Sentinel-2), 9.3 km² (Landsat), 19 km² (outline with the water inside) |
 | Palm Jebel Ali, 2010 to 2022 | changes by 0.9 km²; relaunched in 2023 |
 | Naïa Island, the newest | 0.8 km² (Sentinel-2), 1.1 km² (Landsat), all of it since 2026 |
-| Inland | built-up surface 69 → 174 km² (1990 to 2020), dry-season green about 29 → 163 km² |
+| Inland | built-up surface 69 → 174 km² (1990 to 2020), dry-season green about 29 → 162 km² |
 
 Every number above is worked out by [`scripts/figures.py`](scripts/figures.py) from Taza's open datasets and listed
 with its file and rule in [FIGURES.md](FIGURES.md). Where an official figure differs from the satellite one, the story
