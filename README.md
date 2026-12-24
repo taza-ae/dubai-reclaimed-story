@@ -4,6 +4,8 @@
 
 # The coast Dubai built
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604608.svg)](https://doi.org/10.5281/zenodo.25604608)
+
 **A scroll story of how Dubai's shore changed from 1984 to 2026, measured from space.** In 1984 the coast was
 one long beach. By 2026 the city had added between 68 and 80 km² of land to it. The page shows every year
 in between, sets official sizes beside satellite ones, and gives journalists charts, a film and an embed to reuse.
@@ -15,6 +17,8 @@ Taza is a Dubai company that makes a free map of Dubai homes and publishes open 
 <p align="center">
   <a href="https://taza-ae.github.io/dubai-reclaimed-story/"><img src="docs/loop/dubai-coast-1984-2026.gif" alt="Film: the Dubai coast from 1984 to 2026. Nothing moves until 2002, then the palms, The World and Dubai Islands appear within eight years." width="480"></a>
 </p>
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25604608)
 
 ## What the satellites show
 
@@ -135,6 +139,7 @@ everything dry today, beaches and breakwaters included. Pixel size matters too. 
   title        = {The coast Dubai built: Dubai's shoreline 1984 to 2026, measured from space},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-reclaimed-story}},
+  doi          = {10.5281/zenodo.25604608},
   note         = {Source: Taza (https://taza.ae), dubai-reclaimed-story}
 }
 ```
