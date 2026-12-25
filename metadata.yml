@@ -1,0 +1,62 @@
+"@context":
+  - "https://w3id.org/kim/amb/context.jsonld"
+  - "@language": "en"
+type:
+  - "LearningResource"
+  - "WebApplication"
+id: "https://taza.ae/research/how-dubai-built-its-coast/"
+name: "The Coast Dubai Built (1984–2026): Visual Remote-Sensing Story & Reproducible Data"
+description: >-
+  Interactive visual essay and open teaching module tracing four decades of coastal
+  land reclamation in Dubai from Landsat and Sentinel-2 satellite imagery (1984–2026).
+  Provides reproducible charts, timeline figures, an embeddable scroll story, and cited
+  methodology notes for geography, urban planning, and data-journalism courses.
+inLanguage:
+  - "en"
+keywords:
+  - "Remote Sensing"
+  - "Coastal Geography"
+  - "Urban Planning"
+  - "Land Reclamation"
+  - "Data Journalism"
+  - "Satellite Imagery"
+  - "Landsat"
+  - "Sentinel-2"
+  - "Dubai"
+  - "Open Data"
+about:
+  - id: "https://w3id.org/kim/hochschulfaechersystematik/n066"
+    prefLabel:
+      en: "Geography"
+      de: "Geographie"
+  - id: "https://w3id.org/kim/hochschulfaechersystematik/n069"
+    prefLabel:
+      en: "Spatial Planning"
+      de: "Raumplanung"
+learningResourceType:
+  - id: "https://w3id.org/kim/hcrt/case_study"
+    prefLabel:
+      en: "Case Study"
+      de: "Fallstudie"
+  - id: "https://w3id.org/kim/hcrt/application"
+    prefLabel:
+      en: "Software Application"
+      de: "Softwareanwendung"
+creator:
+  - type: "Organization"
+    name: "Taza"
+    id: "https://taza.ae/"
+publisher:
+  - type: "Organization"
+    name: "Taza Open Data"
+    id: "https://taza.ae/open-data/"
+license:
+  id: "https://creativecommons.org/licenses/by/4.0/"
+isAccessibleForFree: true
+creativeWorkStatus: "Published"
+datePublished: "2026-12-24"
+image: "https://raw.githubusercontent.com/taza-ae/dubai-reclaimed-story/main/img/cover.png"
+sameAs:
+  - "https://github.com/taza-ae/dubai-reclaimed-story"
+  - "https://taza-ae.github.io/dubai-reclaimed-story/"
+  - "https://doi.org/10.5281/zenodo.25604608"
