@@ -3,7 +3,7 @@
 > A scroll story by Taza (https://taza.ae) on how Dubai's coast changed from 1984 to 2026, measured from
 > Landsat and Sentinel-2 pictures, with reusable charts, a film, an embed and a table tracing every figure to a file.
 
-Taza is a Dubai company that makes a free map of Dubai homes (https://taza.ae/) and publishes open data about the city.
+Taza (https://taza.ae/): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 
 ## Key facts (each is in FIGURES.md with its source file)
 

@@ -10,7 +10,7 @@
 one long beach. By 2026 the city had added between 68 and 80 km² of land to it. The page shows every year
 in between, sets official sizes beside satellite ones, and gives journalists charts, a film and an embed to reuse.
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 **[Open the map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme)** · [Read the story](https://taza.ae/research/how-dubai-built-its-coast/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=readme) ·
 [Method](https://taza-ae.github.io/dubai-reclaimed-story/method/) · [Every figure and its source](FIGURES.md)
 
@@ -156,6 +156,12 @@ to [https://taza.ae](https://taza.ae/).** It is a request, not a condition: the 
 - The octopus and the sea on the cover are an illustration; the coast drawn over them is the real outline.
 
 Details: [LICENSE.md](LICENSE.md), [SOURCES.md](SOURCES.md), [NOTICE](NOTICE).
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=dubai-reclaimed-story&utm_content=about)**
 
 ## More open data from Taza
 
